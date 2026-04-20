@@ -157,7 +157,7 @@ class OptionsType(TypedDict):
     right_padding_width: int | None
     vertical_char: str
     horizontal_char: str
-    horizontal_align_char: str
+    horizontal_align_char: str | None
     header_horizontal_char: str | None
     junction_char: str
     header_style: HeaderStyleType
@@ -1422,13 +1422,13 @@ class PrettyTable:
         self._horizontal_char = val
 
     @property
-    def horizontal_align_char(self) -> str:
+    def horizontal_align_char(self) -> str | None:
         """The character used to indicate column alignment in horizontal lines
 
         Arguments:
 
         horizontal_align_char - single character string used to indicate alignment"""
-        return self._horizontal_align_char or self.junction_char
+        return self._horizontal_align_char
 
     @horizontal_align_char.setter
     def horizontal_align_char(self, val: str) -> None:
