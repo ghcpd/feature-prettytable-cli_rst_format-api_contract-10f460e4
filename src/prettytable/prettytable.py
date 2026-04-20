@@ -2334,12 +2334,11 @@ class PrettyTable:
             line = (width + lpad + rpad) * options["horizontal_char"]
 
             # If necessary, add column alignment characters (e.g. ":" for Markdown)
-            align_char = options["horizontal_align_char"]
-            if align_char:
+            if self._horizontal_align_char:
                 if self._align[field] in ("l", "c"):
-                    line = " " + align_char + line[2:]
+                    line = " " + self._horizontal_align_char + line[2:]
                 if self._align[field] in ("c", "r"):
-                    line = line[:-2] + align_char + " "
+                    line = line[:-2] + self._horizontal_align_char + " "
 
             bits.append(line)
             if options["vrules"] == VRuleStyle.ALL:
