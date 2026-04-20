@@ -1,0 +1,2766 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `c8783604-28f4-4e30-83cf-d900cb4df617`  
+> - **Started:** 4/20/2026, 7:24:43 AM  
+> - **Duration:** 5m 24s  
+> - **Exported:** 4/20/2026, 7:30:07 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_e68356f6.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_e68356f6.txt.**
+
+/tmp/prompt_e68356f6.txt
+
+```
+File too large to read at once (29.4 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task details now and then I’ll make the requested change.
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_e68356f6.txt.**
+
+/tmp/prompt_e68356f6.txt (lines 1-220)
+
+<details>
+<summary>61 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo  (read & edit files here)
+8. - Docker container: bugbash-55742eaa  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Table borders are garbled after upgrading to latest version
+12. 
+13. I just updated prettytable and now all my tables look broken. The horizontal lines that form the borders and separators between rows have weird extra characters and spaces in them.
+14. 
+15. Before the update, a simple table would render like:
+16. ```
+17. +-------+-----+------+
+18. | Name  | Age | City |
+19. +-------+-----+------+
+20. | Alice |  30 | NYC  |
+21. +-------+-----+------+
+22. ```
+23. 
+24. Now I'm getting something like:
+25. ```
+26. + +---+ + +-+ + +--+ +
+27. | Name  | Age | City |
+28. + +---+ + +-+ + +--+ +
+29. | Alice |  30 | NYC  |
+30. + +---+ + +-+ + +--+ +
+31. ```
+32. 
+33. It looks like the `+` junction character is being repeated or inserted into the middle of the horizontal rule lines where it shouldn't be. There are also extra spaces appearing.
+34. 
+35. I noticed that Markdown-style tables seem to be the only ones that still look correct. Every other style I've tried (default, double border, single border, RST) all have this same issue with the border lines being mangled.
+36. 
+37. The double border style is especially bad - the box-drawing junction characters show up inside the horizontal lines making the whole table look like a mess.
+38. 
+39. I'm using Python 3.11 on Ubuntu 22.04. I installed via pip. I wonder if maybe there was some character encoding change or maybe a dependency update that changed how the border characters are handled? My terminal is UTF-8.
+40. 
+41. This is a pretty critical issue for me since I use prettytable to generate reports that get emailed to clients and right now everything looks garbled. The actual data in the cells appears fine - it's only the horizontal border/rule lines that are affected.
+42. 
+43. ## Setup (if needed)
+44. ```bash
+45. docker exec bugbash-55742eaa bash -c "cd /repo && pip install -e ."
+46. ```
+47. 
+48. ## Testing
+49. Files are bind-mounted — edits in /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo are immediately visible
+50. in the container. No sync step is needed.
+51. ```bash
+52. docker exec bugbash-55742eaa bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTable::test_themeless tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] tests/test_prettytable.py::TestAlignment::test_aligned_one_column tests/test_prettytable.py::TestBasic::test_getitem tests/test_prettytable.py::TestBasic::test_header_style_cap tests/test_prettytable.py::TestBasic::test_header_style_lower tests/test_prettytable.py::TestBasic::test_header_style_title tests/test_prettytable.py::TestBasic::test_header_style_upper tests/test_prettytable.py::TestBasic::test_header_style_upper_setter tests/test_prettytable.py::TestBasic::test_multiline_title tests/test_prettytable.py::TestBasic::test_reversesort tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows0-HRuleStyle.ALL-\n+---------+-------------+\n| Field 1 |   Field 2   |\n+---------+-------------+\n| value 1 |    value2   |\n|         | second line |\n+---------+-------------+\n| value 3 |    value4   |\n+---------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows1-HRuleStyle.ALL-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n+------------+-------------+\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows2-HRuleStyle.FRAME-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_default tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_on_init tests/test_prettytable.py::TestColumnFormattingfromDict::test_max_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_min_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_align_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_custom_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_valign_format tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type_using_on_function tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format_dict tests/test_prettytable.py::TestCustomFormatter::test_use_custom_formatter_for_int tests/test_prettytable.py::TestDelete::test_delete_column tests/test_prettytable.py::TestDelete::test_delete_row tests/test_prettytable.py::TestFields::test_fields tests/test_prettytable.py::TestFields::test_fields_at_class_declaration tests/test_prettytable.py::TestFloatFormat::test_empty tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none_with_default_field_names tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none_dict tests/test_prettytable.py::TestNoneOption::test_replace_none_all tests/test_prettytable.py::TestNoneOption::test_replace_none_by_col tests/test_prettytable.py::TestNoneOption::test_replace_none_maintain_width_on_recompute tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width_multi_column tests/test_prettytable.py::TestOptionAttribute::test_internal_border_preserved tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column2 tests/test_prettytable.py::TestRowFilter::test_row_filter tests/test_prettytable.py::TestRowFilter::test_row_filter_at_class_declaration tests/test_prettytable.py::TestUnpaddedTable::test_bordered tests/test_prettytable.py::TestWidth::test_color tests/test_prettytable.py::TestWidth::test_max_table_width tests/test_prettytable.py::TestWidth::test_max_table_width_wide tests/test_prettytable.py::TestWidth::test_max_table_width_wide2 tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_frame tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_none tests/test_prettytable.py::TestWidth::test_reset tests/test_prettytable.py::TestWidth::test_table_float_formatting_on_init_wo_columns tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[False] tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[True] tests/test_prettytable.py::TestWidth::test_table_min_max_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_minwidth_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_wo_columns tests/test_prettytable.py::test_paginate tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_output_without_header tests/test_sections.py::TestRowEndSection::test_add_rows_divider tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method tests/test_sorting.py::TestSorting::test_sort_key tests/test_sorting.py::TestSorting::test_sort_key_at_class_declaration tests/test_sorting.py::TestSorting::test_sortby_at_class_declaration tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[city_data-\n+-----------+------+------------+-----------------+\n| City name | Area | Population | Annual Rainfall |\n+-----------+------+------------+-----------------+\n|  Adelaide | 1295 |  1158259   |      600.5      |\n|  Brisbane | 5905 |  1857594   |      1146.4     |\n|   Darwin  | 112  |   120900   |      1714.7     |\n|   Hobart  | 1357 |   205556   |      619.5      |\n|   Sydney  | 2058 |  4336374   |      1214.8     |\n| Melbourne | 1566 |  3806092   |      646.9      |\n|   Perth   | 5386 |  1554769   |      869.4      |\n+-----------+------+------------+-----------------+\n-English Table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[emoji_pretty_table-\n+-----------------+-----------------+\n|   Thunderbolt   |    Lightning    |\n+-----------------+-----------------+\n|  \x1b[38;5;226m _`/""\x1b[38;5;250m.-.    \x1b[0m  |  \x1b[38;5;240;1m     .-.     \x1b[0m  |\n|  \x1b[38;5;226m  ,\\_\x1b[38;5;250m(   ).  \x1b[0m  |  \x1b[38;5;240;1m    (   ).   \x1b[0m  |\n|  \x1b[38;5;226m   /\x1b[38;5;250m(___(__) \x1b[0m  |  \x1b[38;5;240;1m   (___(__)  \x1b[0m  |\n| \x1b[38;5;228;5m    \u26a1\x1b[38;5;111;25m\u02bb \u02bb\x1b[38;5;228;5m\u26a1\x1b[38;5;111;25m\u02bb \u02bb \x1b[0m | \x1b[38;5;21;1m  \u201a\u02bb\x1b[38;5;228;5m\u26a1\x1b[38;5;21;25m\u02bb\u201a\x1b[38;5;228;5m\u26a1\x1b[38;5;21;25m\u201a\u02bb   \x1b[0m |\n|  \x1b[38;5;111m    \u02bb \u02bb \u02bb \u02bb  \x1b[0m  |  \x1b[38;5;21;1m  \u201a\u02bb\u201a\u02bb\x1b[38;5;228;5m\u26a1\x1b[38;5;21;25m\u02bb\u201a\u02bb   \x1b[0m |\n+-----------------+-----------------+\n            -Emoji table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[japanese_pretty_table-\n+--------+------------+----------+\n| Kanji  |  Hiragana  | English  |\n+--------+------------+----------+\n|  \u795e\u6238  |   \u3053\u3046\u3079   |   Kobe   |\n|  \u4eac\u90fd  |  \u304d\u3087\u3046\u3068  |  Kyoto   |\n|  \u9577\u5d0e  |  \u306a\u304c\u3055\u304d  | Nagasaki |\n| \u540d\u53e4\u5c4b |   \u306a\u3054\u3084   |  Nagoya  |\n|  \u5927\u962a  |  \u304a\u304a\u3055\u304b  |  Osaka   |\n|  \u672d\u5e4c  |  \u3055\u3063\u307d\u308d  | Sapporo  |\n|  \u6771\u4eac  | \u3068\u3046\u304d\u3087\u3046 |  Tokyo   |\n|  \u6a2a\u6d5c  |  \u3088\u3053\u306f\u307e  | Yokohama |\n+--------+------------+----------+\n\n-Japanese table] tests/test_style.py::TestPositionalJunctions::test_default tests/test_style.py::TestPositionalJunctions::test_hrule_all tests/test_style.py::TestPositionalJunctions::test_no_header tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title tests/test_style.py::TestPositionalJunctions::test_vrules_none tests/test_style.py::TestPositionalJunctions::test_with_title tests/test_style.py::TestPositionalJunctions::test_with_title_no_header tests/test_style.py::TestStyle::test_style[DEFAULT] tests/test_style.py::TestStyle::test_style[MSWORD_FRIENDLY] tests/test_style.py::TestStyle::test_style[ORGMODE] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          Table Caption          \u2551\n\u2560\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551   \u2551 Field 1 \u2551 Field 2 \u2551 Field 3 \u2551\n\u2560\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551 1 \u2551 value 1 \u2551  value2 \u2551  value3 \u2551\n\u2551 4 \u2551 value 4 \u2551  value5 \u2551  value6 \u2551\n\u2551 7 \u2551 value 7 \u2551  value8 \u2551  value9 \u2551\n\u255a\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n] tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502          Table Caption          \u2502\n\u251c\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502   \u2502 Field 1 \u2502 Field 2 \u2502 Field 3 \u2502\n\u251c\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1 \u2502 value 1 \u2502  value2 \u2502  value3 \u2502\n\u2502 4 \u2502 value 4 \u2502  value5 \u2502  value6 \u2502\n\u2502 7 \u2502 value 7 \u2502  value8 \u2502  value9 \u2502\n\u2514\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n] tests/test_style.py::TestStyle::test_style_reset[DEFAULT] tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] tests/test_style.py::TestStyle::test_style_reset[ORGMODE] tests/test_style.py::TestStyle::test_style_reset[RANDOM] tests/test_style.py::TestStyle::test_style_reset[RST] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] tests/test_style.py::test_colored_table tests/test_style.py::test_link_and_color tests/test_style.py::test_table_alignment_with_emoji[c-table_align_center.txt] tests/test_style.py::test_table_alignment_with_emoji[l-table_align_left.txt] tests/test_style.py::test_table_alignment_with_emoji[r-table_align_right.txt] tests/test_style.py::test_table_unicode_width[fields0-rows0-table_complex_emoji.txt] tests/test_style.py::test_table_unicode_width[fields1-rows1-table_combining_chars.txt] tests/test_style.py::test_table_unicode_width[fields2-rows2-table_cjk.txt] tests/test_style.py::test_table_unicode_width[fields3-rows3-table_ansi_colors.txt] -xvs"
+53. ```
+54. 
+55. ## Workflow
+56. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo.
+57.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+58. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+59. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo.
+60. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+
+[Output truncated. Use view_range=[61, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 69 lines.]
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_e68356f6.txt.**
+
+/tmp/prompt_e68356f6.txt (lines 221-440)
+
+<details>
+<summary>5 lines</summary>
+
+```diff
+
+diff --git a/tmp/prompt_e68356f6.txt b/tmp/prompt_e68356f6.txt
+index 0000000..0000000 100644
+--- a/tmp/prompt_e68356f6.txt
++++ b/tmp/prompt_e68356f6.txt
+@@ -221,220 +221,220 @@
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### 💬 Copilot
+
+I found the failure pattern in the border rendering path and am narrowing it down in the formatter code now.
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `sql`
+
+**Create task todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Create task todos",
+  "query": "INSERT INTO todos (id, title, description, status) VALUES ('investigate-border-bug','Investigate border rendering bug','Inspect source paths responsible for horizontal rule generation and reproduce the issue in the container.','in_progress'),('patch-border-bug','Patch border rendering','Implement the smallest correct source fix for garbled horizontal rules and related formatting.','pending'),('validate-fix','Validate fix','Run the provided pytest subset in the container to confirm the regression is resolved.','pending');"
+}
+```
+
+</details>
+
+```
+3 row(s) inserted. Last inserted row ID: 3.
+```
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "junction|hrule|hline|horizontal|border|rule",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 250
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (49.8 KB). Saved to: /tmp/copilot-tool-output-1776669913398-rgbf58.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:25:    horizontal_char: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:26:    horizontal_color: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:27:    junction_char: Final[str]
+/tmp/bugbash_feature-pre
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _.*hrule|def _stringify.*|hrules|junction_char|horizontal_char",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "-C": 2,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (107.5 KB). Saved to: /tmp/copilot-tool-output-1776669920945-pxdxha.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-23-    vertical_char: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-24-    vertical_color: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:25:    horizontal_char: Final[str]
+/tmp/bugbash_feature-prett
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. # Copyright (c) 2009-2014, Luke Maurits <luke@maurits.id.au>
+2. # All rights reserved.
+3. # With contributions from:
+4. #  * Chris Clark
+5. #  * Klein Stephane
+6. #  * John Filleau
+7. #  * Vladimir Vrzić
+8. #
+9. # Redistribution and use in source and binary forms, with or without
+10. # modification, are permitted provided that the following conditions are met:
+11. #
+12. # * Redistributions of source code must retain the above copyright notice,
+13. #   this list of conditions and the following disclaimer.
+14. # * Redistributions in binary form must reproduce the above copyright notice,
+15. #   this list of conditions and the following disclaimer in the documentation
+16. #   and/or other materials provided with the distribution.
+17. # * The name of the author may not be used to endorse or promote products
+18. #   derived from this software without specific prior written permission.
+19. #
+20. # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+21. # AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+22. # IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+23. # ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+24. # LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+25. # CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+26. # SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+27. # INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+28. # CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+29. # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+30. # POSSIBILITY OF SUCH DAMAGE.
+31. 
+32. from __future__ import annotations
+33. 
+34. import io
+35. from enum import IntEnum
+36. from functools import lru_cache
+37. from typing import Any, Literal, TypedDict, cast
+38. 
+39. TYPE_CHECKING = False
+40. if TYPE_CHECKING:
+41.     from collections.abc import Callable, Mapping, Sequence
+42.     from typing import Final, TypeAlias
+43. 
+44.     from _typeshed import SupportsRichComparison
+45.     from typing_extensions import Self
+46. 
+47. 
+48. class HRuleStyle(IntEnum):
+49.     FRAME = 0
+50.     ALL = 1
+51.     NONE = 2
+52.     HEADER = 3
+53. 
+54. 
+55. class VRuleStyle(IntEnum):
+56.     FRAME = 0
+57.     ALL = 1
+58.     NONE = 2
+59. 
+60. 
+61. class TableStyle(IntEnum):
+62.     DEFAULT = 10
+63.     MSWORD_FRIENDLY = 11
+64.     PLAIN_COLUMNS = 12
+65.     MARKDOWN = 13
+66.     ORGMODE = 14
+67.     DOUBLE_BORDER = 15
+68.     SINGLE_BORDER = 16
+69.     RST = 17
+70.     RANDOM = 20
+71. 
+72. 
+73. # keep for backwards compatibility
+74. _DEPRECATED_FRAME: Final = 0
+75. _DEPRECATED_ALL: Final = 1
+76. _DEPRECATED_NONE: Final = 2
+77. _DEPRECATED_HEADER: Final = 3
+78. _DEPRECATED_DEFAULT: Final = TableStyle.DEFAULT
+79. _DEPRECATED_MSWORD_FRIENDLY: Final = TableStyle.MSWORD_FRIENDLY
+80. _DEPRECATED_PLAIN_COLUMNS: Final = TableStyle.PLAIN_COLUMNS
+81. _DEPRECATED_MARKDOWN: Final = TableStyle.MARKDOWN
+82. _DEPRECATED_ORGMODE: Final = TableStyle.ORGMODE
+83. _DEPRECATED_DOUBLE_BORDER: Final = TableStyle.DOUBLE_BORDER
+84. _DEPRECATED_SINGLE_BORDER: Final = TableStyle.SINGLE_BORDER
+85. _DEPRECATED_RANDOM: Final = TableStyle.RANDOM
+86. # --------------------------------
+87. 
+88. BASE_ALIGN_VALUE: Final = "base_align_value"
+89. 
+90. RowType: TypeAlias = list[Any]
+91. AlignType: TypeAlias = Literal["l", "c", "r"]
+92. VAlignType: TypeAlias = Literal["t", "m", "b"]
+93. HeaderStyleType: TypeAlias = Literal["cap", "title", "upper", "lower"] | None
+94. 
+95. 
+96. class ObservableDict(dict[str, Any]):
+97.     """A dictionary that notifies a callback when items are set or changed.
+98. 
+99.     This dictionary subclass allows setting a callback function that will be
+100.     invoked whenever an item is set or its value changes. This is used to
+101.     maintain consistency between related format dictionaries.
+102.     """
+103. 
+104.     def __init__(self, *args, **kwargs):
+105.         """Initialize the observable dictionary.
+106. 
+107.         Arguments:
+108.             *args: Positional arguments passed to dict.__init__
+109.             **kwargs: Keyword arguments passed to dict.__init__
+110.         """
+111.         super().__init__(*args, **kwargs)
+112.         self.callback = None
+113. 
+114.     def __setitem__(self, key: str, value: Any):
+115.         """Set an item and trigger callback if value changed.
+116. 
+117.         Sets the item in the dictionary and calls the callback function
+118.         (if set) with the key, old value, and new value when the value
+119.         actually changes.
+120. 
+121.         Arguments:
+122.             key: The dictionary key
+123.             value: The new value to set
+124.         """
+125.         old_value = self.get(key)
+126.         if self.callback is not None and old_value != value:
+127.             self.callback(key, old_value, value)
+128.         super().__setitem__(key, value)
+129. 
+130. 
+131. class OptionsType(TypedDict):
+132.     title: str | None
+133.     start: int
+134.     end: int | None
+135.     fields: Sequence[str | None] | None
+136.     header: bool
+137.     use_header_width: bool
+138.     border: bool
+139.     preserve_internal_border: bool
+140.     sortby: str | None
+141.     reversesort: bool
+142.     sort_key: Callable[[RowType], SupportsRichComparison]
+143.     row_filter: Callable[[RowType], bool]
+144.     attributes: dict[str, str]
+145.     format: bool
+146.     hrules: HRuleStyle
+147.     vrules: VRuleStyle
+148.     int_format: str | dict[str, str] | None
+149.     float_format: str | dict[str, str] | None
+150.     custom_format: (
+151.         Callable[[str, Any], str] | dict[str, Callable[[str, Any], str]] | None
+152.     )
+153.     min_table_width: int | None
+154.     max_table_width: int | None
+155.     padding_width: int
+156.     left_padding_width: int | None
+157.     right_padding_width: int | None
+158.     vertical_char: str
+159.     horizontal_char: str
+160.     horizontal_align_char: str
+161.     header_horizontal_char: str | None
+162.     junction_char: str
+163.     header_style: HeaderStyleType
+164.     xhtml: bool
+165.     print_empty: bool
+166.     oldsortslice: bool
+167.     top_junction_char: str
+168.     bottom_junction_char: str
+169.     right_junction_char: str
+170.     left_junction_char: str
+171.     top_right_junction_char: str
+172.     top_left_junction_char: str
+173.     bottom_right_junction_char: str
+174.     bottom_left_junction_char: str
+175.     align: dict[str, AlignType]
+176.     valign: dict[str, VAlignType]
+177.     min_width: int | dict[str, int] | None
+178.     max_width: int | dict[str, int] | None
+179.     none_format: str | dict[str, str | None] | None
+180.     escape_header: bool
+181.     escape_data: bool
+182.     break_on_hyphens: bool
+183. 
+184. 
+185. @lru_cache
+186. def _get_size(text: str) -> tuple[int, int]:
+187.     lines = text.split("\n")
+188.     height = len(lines)
+189.     width = max(_str_block_width(line) for line in lines)
+190.     return width, height
+191. 
+192. 
+193. class PrettyTable:
+194.     _xhtml: bool
+195.     _align: dict[str, AlignType]
+196.     _valign: dict[str, VAlignType]
+197.     _min_width: dict[str, int]
+198.     _max_width: dict[str, int]
+199.     _min_table_width: int | None
+200.     _max_table_width: int | None
+201.     _fields: Sequence[str | None] | None
+202.     _title: str | None
+203.     _start: int
+204.     _end: int | None
+205.     _sortby: str | None
+206.     _reversesort: bool
+207.     _sort_key: Callable[[RowType], SupportsRichComparison]
+208.     _row_filter: Callable[[RowType], bool]
+209.     _header: bool
+210.     _use_header_width: bool
+211.     _header_style: HeaderStyleType
+212.     _border: bool
+213.     _preserve_internal_border: bool
+214.     _hrules: HRuleStyle
+215.     _vrules: VRuleStyle
+216.     _int_format: dict[str, str]
+217.     _float_format: dict[str, str]
+218.     _custom_format: dict[str, Callable[[str, Any], str]]
+219.     _padding_width: int
+220.     _left_padding_width: int | None
+221.     _right_padding_width: int | None
+222.     _vertical_char: str
+223.     _horizontal_char: str
+224.     _horizontal_align_char: str | None
+225.     _header_horizontal_char: str | None
+226.     _junction_char: str
+227.     _top_junction_char: str | None
+228.     _bottom_junction_char: str | None
+229.     _right_junction_char: str | None
+230.     _left_junction_char: str | None
+231.     _top_right_junction_char: str | None
+232.     _top_left_junction_char: str | None
+233.     _bottom_right_junction_char: str | None
+234.     _bottom_left_junction_char: str | None
+235.     _format: bool
+236.     _print_empty: bool
+237.     _oldsortslice: bool
+238.     _attributes: dict[str, str]
+239.     _escape_header: bool
+240.     _escape_data: bool
+241.     _style: TableStyle | None
+242.     orgmode: bool
+243.     _widths: list[int]
+244.     _hrule: str
+245.     _break_on_hyphens: bool
+246. 
+247.     def __init__(self, field_names: Sequence[str] | None = None, **kwargs) -> None:
+248.         """Return a new PrettyTable instance
+249. 
+250.         Arguments:
+251. 
+252.         encoding - Unicode encoding scheme used to decode any encoded input
+253.         title - optional table title
+254.         field_names - list or tuple of field names
+255.         fields - list or tuple of field names to include in displays
+256.         start - index of first data row to include in output
+257.         end - index of last data row to include in output PLUS ONE (list slice style)
+258.         header - print a header showing field names (True or False)
+259.         use_header_width - reflect width of header (True or False)
+260.         header_style - stylisation to apply to field names in header
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**Reproduce table bug in container**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker run --rm -v "$PWD:/repo" -w /repo "$DEPS_IMAGE" python3 - <<'PY'
+from prettytable import PrettyTable
+x = PrettyTable()
+x.field_names = ['Name','Age','City']
+x.add_row(['Alice',30,'NYC'])
+print(x)
+PY
+
+```
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+<exited with exit code 125>
+```
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _stringify_hrule|def _stringify_header|def _stringify_row|_hrule",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 3,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (25.8 KB). Saved to: /tmp/copilot-tool-output-1776669931533-loe4tt.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-211-    _header_style: HeaderStyleType
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-212-    _border: bool
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-213-    _preserve_internal_border: bool
+/tmp/bugbash_feature-pre
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "DEPS_IMAGE|bugbash",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo",
+  "output_mode": "content",
+  "glob": "*.md",
+  "-n": true,
+  "head_limit": 50
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/.github/copilot-instructions.md:3:The environment variable `DEPS_IMAGE` contains the Docker image with all dependencies pre-installed.
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/.github/copilot-instructions.md:7:docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_colortable.py::TestColorTable::test_themeless tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] tests/test_prettytable.py::TestAlignment::test_aligned_one_column tests/test_prettytable.py::TestBasic::test_getitem tests/test_prettytable.py::TestBasic::test_header_style_cap tests/test_prettytable.py::TestBasic::test_header_style_lower tests/test_prettytable.py::TestBasic::test_header_style_title tests/test_prettytable.py::TestBasic::test_header_style_upper tests/test_prettytable.py::TestBasic::test_header_style_upper_setter tests/test_prettytable.py::TestBasic::test_multiline_title tests/test_prettytable.py::TestBasic::test_reversesort tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows0-HRuleStyle.ALL-\n+---------+-------------+\n| Field 1 |   Field 2   |\n+---------+-------------+\n| value 1 |    value2   |\n|         | second line |\n+---------+-------------+\n| value 3 |    value4   |\n+---------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows1-HRuleStyle.ALL-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n+------------+-------------+\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows2-HRuleStyle.FRAME-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_default tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_on_init tests/test_prettytable.py::TestColumnFormattingfromDict::test_max_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_min_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_align_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_custom_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_valign_format tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type_using_on_function tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format_dict tests/test_prettytable.py::TestCustomFormatter::test_use_custom_formatter_for_int tests/test_prettytable.py::TestDelete::test_delete_column tests/test_prettytable.py::TestDelete::test_delete_row tests/test_prettytable.py::TestFields::test_fields tests/test_prettytable.py::TestFields::test_fields_at_class_declaration tests/test_prettytable.py::TestFloatFormat::test_empty tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none_with_default_field_names tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none_dict tests/test_prettytable.py::TestNoneOption::test_replace_none_all tests/test_prettytable.py::TestNoneOption::test_replace_none_by_col tests/test_prettytable.py::TestNoneOption::test_replace_none_maintain_width_on_recompute tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width_multi_column tests/test_prettytable.py::TestOptionAttribute::test_internal_border_preserved tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column2 tests/test_prettytable.py::TestRowFilter::test_row_filter tests/test_prettytable.py::TestRowFilter::test_row_filter_at_class_declaration tests/test_prettytable.py::TestUnpaddedTable::test_bordered tests/test_prettytable.py::TestWidth::test_color tests/test_prettytable.py::TestWidth::test_max_table_width tests/test_prettytable.py::TestWidth::test_max_table_width_wide tests/test_prettytable.py::TestWidth::test_max_table_width_wide2 tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_frame tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_none tests/test_prettytable.py::TestWidth::test_reset tests/test_prettytable.py::TestWidth::test_table_float_formatting_on_init_wo_columns tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[False] tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[True] tests/test_prettytable.py::TestWidth::test_table_min_max_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_minwidth_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_wo_columns tests/test_prettytable.py::test_paginate tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_output_without_header tests/test_sections.py::TestRowEndSection::test_add_rows_divider tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method tests/test_sorting.py::TestSorting::test_sort_key tests/test_sorting.py::TestSorting::test_sort_key_at_class_declaration tests/test_sorting.py::TestSorting::test_sortby_at_class_declaration tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[city_data-\n+-----------+------+------------+-----------------+\n| City name | Area | Population | Annual Rainfall |\n+-----------+------+------------+-----------------+\n|  Adelaide | 1295 |  1158259   |      600.5      |\n|  Brisbane | 5905 |  1857594   |      1146.4     |\n|   Darwin  | 112  |   120900   |      1714.7     |\n|   Hobart  | 1357 |   205556   |      619.5      |\n|   Sydney  | 2058 |  4336374   |      1214.8     |\n| Melbourne | 1566 |  3806092   |      646.9      |\n|   Perth   | 5386 |  1554769   |      869.4      |\n+-----------+------+------------+-----------------+\n-English Table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[emoji_pretty_table-\n+-----------------+-----------------+\n|   Thunderbolt   |    Lightning    |\n+-----------------+-----------------+\n|  \x1b[38;5;226m _`/""\x1b[38;5;250m.-.    \x1b[0m  |  \x1b[38;5;240;1m     .-.     \x1b[0m  |\n|  \x1b[38;5;226m  ,\\_\x1b[38;5;250m(   ).  \x1b[0m  |  \x1b[38;5;240;1m    (   ).   \x1b[0m  |\n|  \x1b[38;5;226m   /\x1b[38;5;250m(___(__) \x1b[0m  |  \x1b[38;5;240;1m   (___(__)  \x1b[0m  |\n| \x1b[38;5;228;5m    \u26a1\x1b[38;5;111;25m\u02bb \u02bb\x1b[38;5;228;5m\u26a1\x1b[38;5;111;25m\u02bb \u02bb \x1b[0m | \x1b[38;5;21;1m  \u201a\u02bb\x1b[38;5;228;5m\u26a1\x1b[38;5;21;25m\u02bb\u201a\x1b[38;5;228;5m\u26a1\x1b[38;5;21;25m\u201a\u02bb   \x1b[0m |\n|  \x1b[38;5;111m    \u02bb \u02bb \u02bb \u02bb  \x1b[0m  |  \x1b[38;5;21;1m  \u201a\u02bb\u201a\u02bb\x1b[38;5;228;5m\u26a1\x1b[38;5;21;25m\u02bb\u201a\u02bb   \x1b[0m |\n+-----------------+-----------------+\n            -Emoji table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[japanese_pretty_table-\n+--------+------------+----------+\n| Kanji  |  Hiragana  | English  |\n+--------+------------+----------+\n|  \u795e\u6238  |   \u3053\u3046\u3079   |   Kobe   |\n|  \u4eac\u90fd  |  \u304d\u3087\u3046\u3068  |  Kyoto   |\n|  \u9577\u5d0e  |  \u306a\u304c\u3055\u304d  | Nagasaki |\n| \u540d\u53e4\u5c4b |   \u306a\u3054\u3084   |  Nagoya  |\n|  \u5927\u962a  |  \u304a\u304a\u3055\u304b  |  Osaka   |\n|  \u672d\u5e4c  |  \u3055\u3063\u307d\u308d  | Sapporo  |\n|  \u6771\u4eac  | \u3068\u3046\u304d\u3087\u3046 |  Tokyo   |\n|  \u6a2a\u6d5c  |  \u3088\u3053\u306f\u307e  | Yokohama |\n+--------+------------+----------+\n\n-Japanese table] tests/test_style.py::TestPositionalJunctions::test_default tests/test_style.py::TestPositionalJunctions::test_hrule_all tests/test_style.py::TestPositionalJunctions::test_no_header tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title tests/test_style.py::TestPositionalJunctions::test_vrules_none tests/test_style.py::TestPositionalJunctions::test_with_title tests/test_style.py::TestPositionalJunctions::test_with_title_no_header tests/test_style.py::TestStyle::test_style[DEFAULT] tests/test_style.py::TestStyle::test_style[MSWORD_FRIENDLY] tests/test_style.py::TestStyle::test_style[ORGMODE] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551          Table Caption          \u2551\n\u2560\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2566\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551   \u2551 Field 1 \u2551 Field 2 \u2551 Field 3 \u2551\n\u2560\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256c\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551 1 \u2551 value 1 \u2551  value2 \u2551  value3 \u2551\n\u2551 4 \u2551 value 4 \u2551  value5 \u2551  value6 \u2551\n\u2551 7 \u2551 value 7 \u2551  value8 \u2551  value9 \u2551\n\u255a\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n] tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502          Table Caption          \u2502\n\u251c\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502   \u2502 Field 1 \u2502 Field 2 \u2502 Field 3 \u2502\n\u251c\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 1 \u2502 value 1 \u2502  value2 \u2502  value3 \u2502\n\u2502 4 \u2502 value 4 \u2502  value5 \u2502  value6 \u2502\n\u2502 7 \u2502 value 7 \u2502  value8 \u2502  value9 \u2502\n\u2514\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n] tests/test_style.py::TestStyle::test_style_reset[DEFAULT] tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] tests/test_style.py::TestStyle::test_style_reset[ORGMODE] tests/test_style.py::TestStyle::test_style_reset[RANDOM] tests/test_style.py::TestStyle::test_style_reset[RST] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] tests/test_style.py::test_colored_table tests/test_style.py::test_link_and_color tests/test_style.py::test_table_alignment_with_emoji[c-table_align_center.txt] tests/test_style.py::test_table_alignment_with_emoji[l-table_align_left.txt] tests/test_style.py::test_table_alignment_with_emoji[r-table_align_right.txt] tests/test_style.py::test_table_unicode_width[fields0-rows0-table_complex_emoji.txt] tests/test_style.py::test_table_unicode_width[fields1-rows1-table_combining_chars.txt] tests/test_style.py::test_table_unicode_width[fields2-rows2-table_cjk.txt] tests/test_style.py::test_table_unicode_width[fields3-rows3-table_ansi_colors.txt] -xvs
+```
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `bash`
+
+**Inspect container environment**
+
+$ echo "DEPS_IMAGE=$DEPS_IMAGE" && docker ps --format '{{.Names}}' | sed -n '1,20p'
+
+<details>
+<summary>6 lines</summary>
+
+```
+DEPS_IMAGE=
+bugbash-66896d95
+bugbash-cf6452c6
+bugbash-d3776e30
+bugbash-55742eaa
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _stringify_hrule|def _stringify_header|def _get_row_str|def _hrule",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 50
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:2316:    def _stringify_hrule(
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:2382:    def _stringify_header(self, options: OptionsType) -> str:
+```
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "class Theme|class ColorTable|junction_char",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 3,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>55 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-18-RESET_CODE: Final = "\x1b[0m"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-19-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-20-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:21:class Theme:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-22-    default_color: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-23-    vertical_char: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-24-    vertical_color: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-25-    horizontal_char: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-26-    horizontal_color: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:27:    junction_char: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-28-    junction_color: Final[str]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-29-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-30-    def __init__(
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-34-        vertical_color: str = "",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-35-        horizontal_char: str = "-",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-36-        horizontal_color: str = "",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:37:        junction_char: str = "+",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-38-        junction_color: str = "",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-39-    ) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-40-        self.default_color = Theme.format_code(default_color)
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-42-        self.vertical_color = Theme.format_code(vertical_color)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-43-        self.horizontal_char = horizontal_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-44-        self.horizontal_color = Theme.format_code(horizontal_color)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:45:        self.junction_char = junction_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-46-        self.junction_color = Theme.format_code(junction_color)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-47-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-48-    @staticmethod
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-56-            return f"\x1b[{s}m"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-57-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-58-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:59:class Themes:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-60-    DEFAULT: ClassVar[Theme] = Theme()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-61-    DYSLEXIA_FRIENDLY: ClassVar[Theme] = Theme(
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-62-        default_color="38;5;223",
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-108-    )
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-109-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-110-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:111:class ColorTable(PrettyTable):
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-112-    def __init__(self, field_names: Sequence[str] | None = None, **kwargs) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-113-        super().__init__(field_names=field_names, **kwargs)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-114-        # TODO: Validate option
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-141-            + theme.default_color
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-142-        )
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-143-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:144:        self._junction_char = (
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-145-            theme.junction_color
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py:146:            + theme.junction_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-147-            + RESET_CODE
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-148-            + theme.default_color
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/colortable.py-149-        )
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `bash`
+
+**Reproduce bug via docker exec**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker exec bugbash-55742eaa bash -lc 'cd /repo && python3 - <<"PY"
+from prettytable import PrettyTable
+x = PrettyTable()
+x.field_names = ["Name","Age","City"]
+x.add_row(["Alice",30,"NYC"])
+print(x)
+PY'
+
+<details>
+<summary>6 lines</summary>
+
+```
++ +---+ + +-+ + +--+ +
+|  Name | Age | City |
++ +---+ + +-+ + +--+ +
+| Alice |  30 | NYC  |
++ +---+ + +-+ + +--+ +
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py (lines 2240-2385)
+
+<details>
+<summary>146 lines</summary>
+
+```
+2240.             if False return an empty string"""
+2241. 
+2242.         options = self._get_options(kwargs)
+2243. 
+2244.         lines: list[str] = []
+2245. 
+2246.         # Don't think too hard about an empty table
+2247.         # Is this the desired behaviour?  Maybe we should still print the header?
+2248.         if self.rowcount == 0 and (not options["print_empty"] or not options["border"]):
+2249.             return ""
+2250. 
+2251.         # Get the rows we need to print, taking into account slicing, sorting, etc.
+2252.         rows = self._get_rows(options)
+2253.         dividers = self._get_dividers(options)
+2254. 
+2255.         # Turn all data in all rows into Unicode, formatted as desired
+2256.         formatted_rows = self._format_rows(rows)
+2257. 
+2258.         # Compute column widths
+2259.         self._compute_widths(formatted_rows, options)
+2260.         self._hrule = self._stringify_hrule(options)
+2261. 
+2262.         # Add title
+2263.         title = options["title"] or self._title
+2264.         if title:
+2265.             if self._style != TableStyle.MARKDOWN:
+2266.                 lines.append(self._stringify_title(title, options))
+2267.             else:
+2268.                 lines.extend([f"**{line}**" for line in title.split("\n")] + [""])
+2269. 
+2270.         # Add header or top of border
+2271.         if options["header"]:
+2272.             lines.append(self._stringify_header(options))
+2273.         elif options["border"] and options["hrules"] in (
+2274.             HRuleStyle.ALL,
+2275.             HRuleStyle.FRAME,
+2276.         ):
+2277.             lines.append(self._stringify_hrule(options, where="top_"))
+2278.             if title and options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2279.                 left_j_len = len(self.left_junction_char)
+2280.                 right_j_len = len(self.right_junction_char)
+2281.                 lines[-1] = (
+2282.                     self.left_junction_char
+2283.                     + lines[-1][left_j_len:-right_j_len]
+2284.                     + self.right_junction_char
+2285.                 )
+2286. 
+2287.         # Add rows
+2288.         for row, divider in zip(formatted_rows[:-1], dividers[:-1]):
+2289.             lines.append(self._stringify_row(row, options, self._hrule))
+2290.             if divider:
+2291.                 lines.append(self._stringify_hrule(options))
+2292.         if formatted_rows:
+2293.             lines.append(
+2294.                 self._stringify_row(
+2295.                     formatted_rows[-1],
+2296.                     options,
+2297.                     self._stringify_hrule(options, where="bottom_"),
+2298.                 )
+2299.             )
+2300. 
+2301.         # Add bottom of border
+2302.         if options["border"] and options["hrules"] == HRuleStyle.FRAME:
+2303.             lines.append(self._stringify_hrule(options, where="bottom_"))
+2304. 
+2305.         if "orgmode" in self.__dict__ and self.orgmode:
+2306.             left_j_len = len(self.left_junction_char)
+2307.             right_j_len = len(self.right_junction_char)
+2308.             lines = [
+2309.                 "|" + new_line[left_j_len:-right_j_len] + "|"
+2310.                 for old_line in lines
+2311.                 for new_line in old_line.split("\n")
+2312.             ]
+2313. 
+2314.         return "\n".join(lines)
+2315. 
+2316.     def _stringify_hrule(
+2317.         self, options: OptionsType, where: Literal["top_", "bottom_", ""] = ""
+2318.     ) -> str:
+2319.         if not options["border"] and not options["preserve_internal_border"]:
+2320.             return ""
+2321.         lpad, rpad = self._get_padding_widths(options)
+2322.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2323.             bits = [options[f"{where}left_junction_char"]]  # type: ignore[literal-required]
+2324.         else:
+2325.             bits = [options["horizontal_char"]]
+2326.         # For tables with no data or fieldnames
+2327.         if not self._field_names:
+2328.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2329.             return "".join(bits)
+2330.         for field, width in zip(self._field_names, self._widths):
+2331.             if options["fields"] and field not in options["fields"]:
+2332.                 continue
+2333. 
+2334.             line = (width + lpad + rpad) * options["horizontal_char"]
+2335. 
+2336.             # If necessary, add column alignment characters (e.g. ":" for Markdown)
+2337.             align_char = options["horizontal_align_char"]
+2338.             if align_char:
+2339.                 if self._align[field] in ("l", "c"):
+2340.                     line = " " + align_char + line[2:]
+2341.                 if self._align[field] in ("c", "r"):
+2342.                     line = line[:-2] + align_char + " "
+2343. 
+2344.             bits.append(line)
+2345.             if options["vrules"] == VRuleStyle.ALL:
+2346.                 bits.append(options[f"{where}junction_char"])  # type: ignore[literal-required]
+2347.             else:
+2348.                 bits.append(options["horizontal_char"])
+2349.         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2350.             bits.pop()
+2351.             bits.append(options[f"{where}right_junction_char"])  # type: ignore[literal-required]
+2352. 
+2353.         if options["preserve_internal_border"] and not options["border"]:
+2354.             bits = bits[1:-1]
+2355. 
+2356.         return "".join(bits)
+2357. 
+2358.     def _stringify_title(self, title: str, options: OptionsType) -> str:
+2359.         lines: list[str] = []
+2360.         if options["border"]:
+2361.             if options["vrules"] == VRuleStyle.ALL:
+2362.                 options["vrules"] = VRuleStyle.FRAME
+2363.                 lines.append(self._stringify_hrule(options, "top_"))
+2364.                 options["vrules"] = VRuleStyle.ALL
+2365.             elif options["vrules"] == VRuleStyle.FRAME:
+2366.                 lines.append(self._stringify_hrule(options, "top_"))
+2367.         endpoint = (
+2368.             options["vertical_char"]
+2369.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME)
+2370.             and options["border"]
+2371.             else " "
+2372.         )
+2373.         lpad, rpad = self._get_padding_widths(options)
+2374.         sum_widths = sum([n + lpad + rpad + 1 for n in self._widths])
+2375.         for title_line in title.split("\n"):
+2376.             padded = " " * lpad + title_line + " " * rpad
+2377.             lines.append(
+2378.                 endpoint + self._justify(padded, sum_widths - 1, "c") + endpoint
+2379.             )
+2380.         return "\n".join(lines)
+2381. 
+2382.     def _stringify_header(self, options: OptionsType) -> str:
+2383.         bits: list[str] = []
+2384.         lpad, rpad = self._get_padding_widths(options)
+2385.         if options["border"]:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py (lines 2386-2475)
+
+<details>
+<summary>90 lines</summary>
+
+```
+2386.             if options["hrules"] in (HRuleStyle.ALL, HRuleStyle.FRAME):
+2387.                 bits.append(self._stringify_hrule(options, "top_"))
+2388.                 if options["title"] and options["vrules"] in (
+2389.                     VRuleStyle.ALL,
+2390.                     VRuleStyle.FRAME,
+2391.                 ):
+2392.                     left_j_len = len(self.left_junction_char)
+2393.                     right_j_len = len(self.right_junction_char)
+2394.                     bits[-1] = (
+2395.                         self.left_junction_char
+2396.                         + bits[-1][left_j_len:-right_j_len]
+2397.                         + self.right_junction_char
+2398.                     )
+2399.                 bits.append("\n")
+2400.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2401.                 bits.append(options["vertical_char"])
+2402.             else:
+2403.                 bits.append(" ")
+2404.         # For tables with no data or field names
+2405.         if not self._field_names:
+2406.             if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
+2407.                 bits.append(options["vertical_char"])
+2408.             else:
+2409.                 bits.append(" ")
+2410.         for field, width in zip(self._field_names, self._widths):
+2411.             if options["fields"] and field not in options["fields"]:
+2412.                 continue
+2413.             if self._header_style == "cap":
+2414.                 fieldname = field.capitalize()
+2415.             elif self._header_style == "title":
+2416.                 fieldname = field.title()
+2417.             elif self._header_style == "upper":
+2418.                 fieldname = field.upper()
+2419.             elif self._header_style == "lower":
+2420.                 fieldname = field.lower()
+2421.             else:
+2422.                 fieldname = field
+2423.             if _str_block_width(fieldname) > width:
+2424.                 fieldname = fieldname[:width]
+2425.             bits.append(
+2426.                 " " * lpad
+2427.                 + self._justify(fieldname, width, self._align[field])
+2428.                 + " " * rpad
+2429.             )
+2430.             if options["border"] or options["preserve_internal_border"]:
+2431.                 if options["vrules"] == VRuleStyle.ALL:
+2432.                     bits.append(options["vertical_char"])
+2433.                 else:
+2434.                     bits.append(" ")
+2435. 
+2436.         # If only preserve_internal_border is true, then we just appended
+2437.         # a vertical character at the end when we wanted a space
+2438.         if not options["border"] and options["preserve_internal_border"]:
+2439.             bits.pop()
+2440.             bits.append(" ")
+2441.         # If vrules is FRAME, then we just appended a space at the end
+2442.         # of the last field, when we really want a vertical character
+2443.         if options["border"] and options["vrules"] == VRuleStyle.FRAME:
+2444.             bits.pop()
+2445.             bits.append(options["vertical_char"])
+2446.         if (options["border"] or options["preserve_internal_border"]) and options[
+2447.             "hrules"
+2448.         ] != HRuleStyle.NONE:
+2449.             bits.append("\n")
+2450.             if options["header_horizontal_char"]:
+2451.                 header_options = {
+2452.                     **options,
+2453.                     "horizontal_char": options["header_horizontal_char"],
+2454.                 }
+2455.                 bits.append(self._stringify_hrule(header_options))  # type: ignore[arg-type]
+2456.             else:
+2457.                 bits.append(self._hrule)
+2458.         return "".join(bits)
+2459. 
+2460.     def _stringify_row(self, row: list[str], options: OptionsType, hrule: str) -> str:
+2461.         import wcwidth
+2462. 
+2463.         for index, field, value, width in zip(
+2464.             range(len(row)), self._field_names, row, self._widths
+2465.         ):
+2466.             # Enforce max widths
+2467.             lines = value.split("\n")
+2468.             new_lines: list[str] = []
+2469.             for line in lines:
+2470.                 if (
+2471.                     line == "None"
+2472.                     and (none_val := self.none_format.get(field)) is not None
+2473.                 ):
+2474.                     line = none_val
+2475.                 if _str_block_width(line) > width:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Inspect recent changes**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && git --no-pager log --oneline -n 8 -- src/prettytable/prettytable.py
+
+```
+e868cfc Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 26s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def top_junction_char|def left_junction_char|def right_junction_char|def junction_char|def horizontal_char|def vertical_char",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 2,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>71 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1393-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1394-    @property
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1395:    def vertical_char(self) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1396-        """The character used when printing table borders to draw vertical lines
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1397-
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1402-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1403-    @vertical_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1404:    def vertical_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1405-        val = str(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1406-        self._validate_option("vertical_char", val)
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1408-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1409-    @property
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1410:    def horizontal_char(self) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1411-        """The character used when printing table borders to draw horizontal lines
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1412-
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1417-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1418-    @horizontal_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1419:    def horizontal_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1420-        val = str(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1421-        self._validate_option("horizontal_char", val)
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1455-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1456-    @property
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1457:    def junction_char(self) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1458-        """The character used when printing table borders to draw line junctions
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1459-
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1464-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1465-    @junction_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1466:    def junction_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1467-        val = str(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1468-        self._validate_option("junction_char", val)
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1470-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1471-    @property
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1472:    def top_junction_char(self) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1473-        """The character used when printing table borders to draw top line junctions
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1474-
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1479-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1480-    @top_junction_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1481:    def top_junction_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1482-        val = str(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1483-        self._validate_option("top_junction_char", val)
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1501-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1502-    @property
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1503:    def right_junction_char(self) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1504-        """The character used when printing table borders to draw right line junctions
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1505-
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1511-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1512-    @right_junction_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1513:    def right_junction_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1514-        val = str(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1515-        self._validate_option("right_junction_char", val)
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1517-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1518-    @property
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1519:    def left_junction_char(self) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1520-        """The character used when printing table borders to draw left line junctions
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1521-
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1526-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1527-    @left_junction_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1528:    def left_junction_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1529-        val = str(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1530-        self._validate_option("left_junction_char", val)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 26s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "set_style|DEFAULT|RST|DOUBLE_BORDER|SINGLE_BORDER|MARKDOWN|horizontal_align_char",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 2,
+  "head_limit": 260
+}
+```
+
+</details>
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (27.4 KB). Saved to: /tmp/copilot-tool-output-1776669970022-9cornw.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-60-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-61-class TableStyle(IntEnum):
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:62:    DEFAULT = 10
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_g
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py (lines 1388-1545)
+
+<details>
+<summary>158 lines</summary>
+
+```
+1388. 
+1389.     @right_padding_width.setter
+1390.     def right_padding_width(self, val: int) -> None:
+1391.         self._validate_option("right_padding_width", val)
+1392.         self._right_padding_width = val
+1393. 
+1394.     @property
+1395.     def vertical_char(self) -> str:
+1396.         """The character used when printing table borders to draw vertical lines
+1397. 
+1398.         Arguments:
+1399. 
+1400.         vertical_char - single character string used to draw vertical lines"""
+1401.         return self._vertical_char
+1402. 
+1403.     @vertical_char.setter
+1404.     def vertical_char(self, val: str) -> None:
+1405.         val = str(val)
+1406.         self._validate_option("vertical_char", val)
+1407.         self._vertical_char = val
+1408. 
+1409.     @property
+1410.     def horizontal_char(self) -> str:
+1411.         """The character used when printing table borders to draw horizontal lines
+1412. 
+1413.         Arguments:
+1414. 
+1415.         horizontal_char - single character string used to draw horizontal lines"""
+1416.         return self._horizontal_char
+1417. 
+1418.     @horizontal_char.setter
+1419.     def horizontal_char(self, val: str) -> None:
+1420.         val = str(val)
+1421.         self._validate_option("horizontal_char", val)
+1422.         self._horizontal_char = val
+1423. 
+1424.     @property
+1425.     def horizontal_align_char(self) -> str:
+1426.         """The character used to indicate column alignment in horizontal lines
+1427. 
+1428.         Arguments:
+1429. 
+1430.         horizontal_align_char - single character string used to indicate alignment"""
+1431.         return self._horizontal_align_char or self.junction_char
+1432. 
+1433.     @horizontal_align_char.setter
+1434.     def horizontal_align_char(self, val: str) -> None:
+1435.         val = str(val)
+1436.         self._validate_option("horizontal_align_char", val)
+1437.         self._horizontal_align_char = val
+1438. 
+1439.     @property
+1440.     def header_horizontal_char(self) -> str | None:
+1441.         """The character used when printing the header separator line
+1442. 
+1443.         Arguments:
+1444. 
+1445.         header_horizontal_char - single character string used to draw the header
+1446.         separator, or None to use the same as horizontal_char"""
+1447.         return self._header_horizontal_char
+1448. 
+1449.     @header_horizontal_char.setter
+1450.     def header_horizontal_char(self, val: str | None) -> None:
+1451.         if val is not None:
+1452.             val = str(val)
+1453.             self._validate_option("header_horizontal_char", val)
+1454.         self._header_horizontal_char = val
+1455. 
+1456.     @property
+1457.     def junction_char(self) -> str:
+1458.         """The character used when printing table borders to draw line junctions
+1459. 
+1460.         Arguments:
+1461. 
+1462.         junction_char - single character string used to draw line junctions"""
+1463.         return self._junction_char
+1464. 
+1465.     @junction_char.setter
+1466.     def junction_char(self, val: str) -> None:
+1467.         val = str(val)
+1468.         self._validate_option("junction_char", val)
+1469.         self._junction_char = val
+1470. 
+1471.     @property
+1472.     def top_junction_char(self) -> str:
+1473.         """The character used when printing table borders to draw top line junctions
+1474. 
+1475.         Arguments:
+1476. 
+1477.         top_junction_char - single character string used to draw top line junctions"""
+1478.         return self._top_junction_char or self.junction_char
+1479. 
+1480.     @top_junction_char.setter
+1481.     def top_junction_char(self, val: str) -> None:
+1482.         val = str(val)
+1483.         self._validate_option("top_junction_char", val)
+1484.         self._top_junction_char = val
+1485. 
+1486.     @property
+1487.     def bottom_junction_char(self) -> str:
+1488.         """The character used when printing table borders to draw bottom line junctions
+1489. 
+1490.         Arguments:
+1491. 
+1492.         bottom_junction_char -
+1493.             single character string used to draw bottom line junctions"""
+1494.         return self._bottom_junction_char or self.junction_char
+1495. 
+1496.     @bottom_junction_char.setter
+1497.     def bottom_junction_char(self, val: str) -> None:
+1498.         val = str(val)
+1499.         self._validate_option("bottom_junction_char", val)
+1500.         self._bottom_junction_char = val
+1501. 
+1502.     @property
+1503.     def right_junction_char(self) -> str:
+1504.         """The character used when printing table borders to draw right line junctions
+1505. 
+1506.         Arguments:
+1507. 
+1508.         right_junction_char -
+1509.             single character string used to draw right line junctions"""
+1510.         return self._right_junction_char or self.junction_char
+1511. 
+1512.     @right_junction_char.setter
+1513.     def right_junction_char(self, val: str) -> None:
+1514.         val = str(val)
+1515.         self._validate_option("right_junction_char", val)
+1516.         self._right_junction_char = val
+1517. 
+1518.     @property
+1519.     def left_junction_char(self) -> str:
+1520.         """The character used when printing table borders to draw left line junctions
+1521. 
+1522.         Arguments:
+1523. 
+1524.         left_junction_char - single character string used to draw left line junctions"""
+1525.         return self._left_junction_char or self.junction_char
+1526. 
+1527.     @left_junction_char.setter
+1528.     def left_junction_char(self, val: str) -> None:
+1529.         val = str(val)
+1530.         self._validate_option("left_junction_char", val)
+1531.         self._left_junction_char = val
+1532. 
+1533.     @property
+1534.     def top_right_junction_char(self) -> str:
+1535.         """
+1536.         The character used when printing table borders to draw top-right line junctions
+1537. 
+1538.         Arguments:
+1539. 
+1540.         top_right_junction_char -
+1541.             single character string used to draw top-right line junctions"""
+1542.         return self._top_right_junction_char or self.junction_char
+1543. 
+1544.     @top_right_junction_char.setter
+1545.     def top_right_junction_char(self, val: str) -> None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def set_style|if style == TableStyle|elif style == TableStyle",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 4,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>26 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1699-    ##############################
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1700-    # PRESET STYLE LOGIC         #
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1701-    ##############################
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1702-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1703:    def set_style(self, style: TableStyle) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1704-        self._set_default_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1705-        self._style = style
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1706:        if style == TableStyle.MSWORD_FRIENDLY:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1707-            self._set_msword_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1708:        elif style == TableStyle.PLAIN_COLUMNS:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1709-            self._set_columns_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1710:        elif style == TableStyle.MARKDOWN:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1711-            self._set_markdown_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1712:        elif style == TableStyle.ORGMODE:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1713-            self._set_orgmode_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1714:        elif style == TableStyle.DOUBLE_BORDER:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1715-            self._set_double_border_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1716:        elif style == TableStyle.SINGLE_BORDER:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1717-            self._set_single_border_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1718:        elif style == TableStyle.RST:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1719-            self._set_rst_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1720:        elif style == TableStyle.RANDOM:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1721-            self._set_random_style()
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1722-        elif style != TableStyle.DEFAULT:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1723-            msg = "Invalid pre-set style"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1724-            raise ValueError(msg)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 41s</sub>
+
+### ✅ `bash`
+
+**Inspect hrule option values**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker exec bugbash-55742eaa bash -lc 'cd /repo && python3 - <<"PY"
+from prettytable import PrettyTable
+x = PrettyTable()
+x.field_names = ["Name","Age","City"]
+x.add_row(["Alice",30,"NYC"])
+opts = x._get_options({})
+for key in ["vertical_char","horizontal_char","horizontal_align_char","junction_char","left_junction_char","right_junction_char","top_left_junction_char","top_right_junction_char","top_junction_char"]:
+    print(key, repr(opts[key]))
+print("hrule:", repr(x._stringify_hrule(opts)))
+PY'
+
+<details>
+<summary>11 lines</summary>
+
+```
+vertical_char '|'
+horizontal_char '-'
+horizontal_align_char '+'
+junction_char '+'
+left_junction_char '+'
+right_junction_char '+'
+top_left_junction_char '+'
+top_right_junction_char '+'
+top_junction_char '+'
+hrule: '+'
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 40s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py (lines 1700-1825)
+
+<details>
+<summary>126 lines</summary>
+
+```
+1700.     # PRESET STYLE LOGIC         #
+1701.     ##############################
+1702. 
+1703.     def set_style(self, style: TableStyle) -> None:
+1704.         self._set_default_style()
+1705.         self._style = style
+1706.         if style == TableStyle.MSWORD_FRIENDLY:
+1707.             self._set_msword_style()
+1708.         elif style == TableStyle.PLAIN_COLUMNS:
+1709.             self._set_columns_style()
+1710.         elif style == TableStyle.MARKDOWN:
+1711.             self._set_markdown_style()
+1712.         elif style == TableStyle.ORGMODE:
+1713.             self._set_orgmode_style()
+1714.         elif style == TableStyle.DOUBLE_BORDER:
+1715.             self._set_double_border_style()
+1716.         elif style == TableStyle.SINGLE_BORDER:
+1717.             self._set_single_border_style()
+1718.         elif style == TableStyle.RST:
+1719.             self._set_rst_style()
+1720.         elif style == TableStyle.RANDOM:
+1721.             self._set_random_style()
+1722.         elif style != TableStyle.DEFAULT:
+1723.             msg = "Invalid pre-set style"
+1724.             raise ValueError(msg)
+1725. 
+1726.     def _set_orgmode_style(self) -> None:
+1727.         self.orgmode = True
+1728. 
+1729.     def _set_markdown_style(self) -> None:
+1730.         self.header = True
+1731.         self.border = True
+1732.         self._hrules = HRuleStyle.HEADER
+1733.         self.padding_width = 1
+1734.         self.left_padding_width = 1
+1735.         self.right_padding_width = 1
+1736.         self.vertical_char = "|"
+1737.         self.junction_char = "|"
+1738.         self._horizontal_align_char = ":"
+1739. 
+1740.     def _set_rst_style(self) -> None:
+1741.         self.header = True
+1742.         self.border = True
+1743.         self._hrules = HRuleStyle.ALL
+1744.         self.padding_width = 1
+1745.         self.left_padding_width = 1
+1746.         self.right_padding_width = 1
+1747.         self.vertical_char = "|"
+1748.         self.junction_char = "+"
+1749.         self.horizontal_char = "-"
+1750.         self._horizontal_align_char = None
+1751.         self.header_horizontal_char = "="
+1752. 
+1753.     def _set_default_style(self) -> None:
+1754.         self.header = True
+1755.         self.border = True
+1756.         self._hrules = HRuleStyle.FRAME
+1757.         self._vrules = VRuleStyle.ALL
+1758.         self.padding_width = 1
+1759.         self.left_padding_width = 1
+1760.         self.right_padding_width = 1
+1761.         self.vertical_char = "|"
+1762.         self.horizontal_char = "-"
+1763.         self._horizontal_align_char = None
+1764.         self.header_horizontal_char = None
+1765.         self.junction_char = "+"
+1766.         self._top_junction_char = None
+1767.         self._bottom_junction_char = None
+1768.         self._right_junction_char = None
+1769.         self._left_junction_char = None
+1770.         self._top_right_junction_char = None
+1771.         self._top_left_junction_char = None
+1772.         self._bottom_right_junction_char = None
+1773.         self._bottom_left_junction_char = None
+1774. 
+1775.     def _set_msword_style(self) -> None:
+1776.         self.header = True
+1777.         self.border = True
+1778.         self._hrules = HRuleStyle.NONE
+1779.         self.padding_width = 1
+1780.         self.left_padding_width = 1
+1781.         self.right_padding_width = 1
+1782.         self.vertical_char = "|"
+1783. 
+1784.     def _set_columns_style(self) -> None:
+1785.         self.header = True
+1786.         self.border = False
+1787.         self.padding_width = 1
+1788.         self.left_padding_width = 0
+1789.         self.right_padding_width = 8
+1790. 
+1791.     def _set_double_border_style(self) -> None:
+1792.         self.horizontal_char = "═"
+1793.         self.vertical_char = "║"
+1794.         self.junction_char = "╬"
+1795.         self.top_junction_char = "╦"
+1796.         self.bottom_junction_char = "╩"
+1797.         self.right_junction_char = "╣"
+1798.         self.left_junction_char = "╠"
+1799.         self.top_right_junction_char = "╗"
+1800.         self.top_left_junction_char = "╔"
+1801.         self.bottom_right_junction_char = "╝"
+1802.         self.bottom_left_junction_char = "╚"
+1803. 
+1804.     def _set_single_border_style(self) -> None:
+1805.         self.horizontal_char = "─"
+1806.         self.vertical_char = "│"
+1807.         self.junction_char = "┼"
+1808.         self.top_junction_char = "┬"
+1809.         self.bottom_junction_char = "┴"
+1810.         self.right_junction_char = "┤"
+1811.         self.left_junction_char = "├"
+1812.         self.top_right_junction_char = "┐"
+1813.         self.top_left_junction_char = "┌"
+1814.         self.bottom_right_junction_char = "┘"
+1815.         self.bottom_left_junction_char = "└"
+1816. 
+1817.     def _set_random_style(self) -> None:
+1818.         # Just for fun!
+1819.         import random
+1820. 
+1821.         self.header = random.choice((True, False))
+1822.         self.border = random.choice((True, False))
+1823.         self._hrules = random.choice(list(HRuleStyle))
+1824.         self._vrules = random.choice(list(VRuleStyle))
+1825.         self.left_padding_width = random.randint(0, 5)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 7s</sub>
+
+### 💬 Copilot
+
+I’ve isolated the regression: the non-Markdown border path is accidentally treating the junction character as an alignment marker. I’m patching that now.
+
+---
+
+<sub>⏱️ 2m 7s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "horizontal_align_char",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 2,
+  "head_limit": 120
+}
+```
+
+</details>
+
+<details>
+<summary>96 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-158-    vertical_char: str
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-159-    horizontal_char: str
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:160:    horizontal_align_char: str
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-161-    header_horizontal_char: str | None
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-162-    junction_char: str
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-222-    _vertical_char: str
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-223-    _horizontal_char: str
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:224:    _horizontal_align_char: str | None
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-225-    _header_horizontal_char: str | None
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-226-    _junction_char: str
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-280-        vertical_char - single character string used to draw vertical lines
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-281-        horizontal_char - single character string used to draw horizontal lines
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:282:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-283-        junction_char - single character string used to draw line junctions
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-284-        top_junction_char - single character string used to draw top line junctions
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-340-            "vertical_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-341-            "horizontal_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:342:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-343-            "header_horizontal_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-344-            "junction_char",
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-459-        self._vertical_char = kwargs["vertical_char"] or "|"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-460-        self._horizontal_char = kwargs["horizontal_char"] or "-"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:461:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-462-        self._header_horizontal_char = kwargs["header_horizontal_char"]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-463-        self._junction_char = kwargs["junction_char"] or "+"
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-616-            "vertical_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-617-            "horizontal_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:618:            "horizontal_align_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-619-            "header_horizontal_char",
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-620-            "junction_char",
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1423-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1424-    @property
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1425:    def horizontal_align_char(self) -> str:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1426-        """The character used to indicate column alignment in horizontal lines
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1427-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1428-        Arguments:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1429-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1430:        horizontal_align_char - single character string used to indicate alignment"""
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1431:        return self._horizontal_align_char or self.junction_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1432-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1433:    @horizontal_align_char.setter
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1434:    def horizontal_align_char(self, val: str) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1435-        val = str(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1436:        self._validate_option("horizontal_align_char", val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1437:        self._horizontal_align_char = val
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1438-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1439-    @property
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1736-        self.vertical_char = "|"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1737-        self.junction_char = "|"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1738:        self._horizontal_align_char = ":"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1739-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1740-    def _set_rst_style(self) -> None:
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1748-        self.junction_char = "+"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1749-        self.horizontal_char = "-"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1750:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1751-        self.header_horizontal_char = "="
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1752-
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1761-        self.vertical_char = "|"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1762-        self.horizontal_char = "-"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:1763:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1764-        self.header_horizontal_char = None
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-1765-        self.junction_char = "+"
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2217-        vertical_char - single character string used to draw vertical lines
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2218-        horizontal_char - single character string used to draw horizontal lines
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:2219:        horizontal_align_char - single character string used to indicate alignment
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2220-        junction_char - single character string used to draw line junctions
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2221-        junction_char - single character string used to draw line junctions
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2335-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2336-            # If necessary, add column alignment characters (e.g. ":" for Markdown)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:2337:            align_char = options["horizontal_align_char"]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2338-            if align_char:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-2339-                if self._align[field] in ("l", "c"):
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3075-        are applied for border characters and rules.
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3076-        """
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:3077:        saved_align_char = self._horizontal_align_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:3078:        self._horizontal_align_char = None
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3079-        try:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3080-            kwargs["hrules"] = HRuleStyle.ALL
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3090-            return self.get_string(**kwargs)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3091-        finally:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:3092:            self._horizontal_align_char = saved_align_char
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3093-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-3094-    ##############################
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 7s</sub>
+
+### ✅ `sql`
+
+**Advance todo state**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Advance todo state",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'investigate-border-bug'; UPDATE todos SET status = 'in_progress' WHERE id = 'patch-border-bug';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py (lines 260-520)
+
+<details>
+<summary>261 lines</summary>
+
+```
+260.         header_style - stylisation to apply to field names in header
+261.             ("cap", "title", "upper", "lower" or None)
+262.         border - print a border around the table (True or False)
+263.         preserve_internal_border - print a border inside the table even if
+264.             border is disabled (True or False)
+265.         hrules - controls printing of horizontal rules after rows.
+266.             Allowed values: HRuleStyle
+267.         vrules - controls printing of vertical rules between columns.
+268.             Allowed values: VRuleStyle
+269.         int_format - controls formatting of integer data
+270.         float_format - controls formatting of floating point data
+271.         custom_format - controls formatting of any column using callable
+272.         min_table_width - minimum desired table width, in characters
+273.         max_table_width - maximum desired table width, in characters
+274.         min_width - minimum desired field width, in characters
+275.         max_width - maximum desired field width, in characters
+276.         padding_width - number of spaces on either side of column data
+277.             (only used if left and right paddings are None)
+278.         left_padding_width - number of spaces on left hand side of column data
+279.         right_padding_width - number of spaces on right hand side of column data
+280.         vertical_char - single character string used to draw vertical lines
+281.         horizontal_char - single character string used to draw horizontal lines
+282.         horizontal_align_char - single character string used to indicate alignment
+283.         junction_char - single character string used to draw line junctions
+284.         top_junction_char - single character string used to draw top line junctions
+285.         bottom_junction_char -
+286.             single character string used to draw bottom line junctions
+287.         right_junction_char - single character string used to draw right line junctions
+288.         left_junction_char - single character string used to draw left line junctions
+289.         top_right_junction_char -
+290.             single character string used to draw top-right line junctions
+291.         top_left_junction_char -
+292.             single character string used to draw top-left line junctions
+293.         bottom_right_junction_char -
+294.             single character string used to draw bottom-right line junctions
+295.         bottom_left_junction_char -
+296.             single character string used to draw bottom-left line junctions
+297.         sortby - name of field to sort rows by
+298.         sort_key - sorting key function, applied to data points before sorting
+299.         row_filter - filter function applied on rows
+300.         align - default align for each column (None, "l", "c" or "r")
+301.         valign - default valign for each row (None, "t", "m" or "b")
+302.         reversesort - True or False to sort in descending or ascending order
+303.         oldsortslice - Slice rows before sorting in the "old style"
+304.         break_on_hyphens - Whether long lines are broken on hyphens or not, default: True
+305.         """
+306.         self.encoding = kwargs.get("encoding", "UTF-8")
+307. 
+308.         # Data
+309.         self._field_names: list[str] = []
+310.         self._rows: list[RowType] = []
+311.         self._dividers: list[bool] = []
+312.         self._style = None
+313. 
+314.         # Options
+315.         self._options = [
+316.             "title",
+317.             "start",
+318.             "end",
+319.             "fields",
+320.             "header",
+321.             "use_header_width",
+322.             "border",
+323.             "preserve_internal_border",
+324.             "sortby",
+325.             "reversesort",
+326.             "sort_key",
+327.             "row_filter",
+328.             "attributes",
+329.             "format",
+330.             "hrules",
+331.             "vrules",
+332.             "int_format",
+333.             "float_format",
+334.             "custom_format",
+335.             "min_table_width",
+336.             "max_table_width",
+337.             "padding_width",
+338.             "left_padding_width",
+339.             "right_padding_width",
+340.             "vertical_char",
+341.             "horizontal_char",
+342.             "horizontal_align_char",
+343.             "header_horizontal_char",
+344.             "junction_char",
+345.             "header_style",
+346.             "xhtml",
+347.             "print_empty",
+348.             "oldsortslice",
+349.             "top_junction_char",
+350.             "bottom_junction_char",
+351.             "right_junction_char",
+352.             "left_junction_char",
+353.             "top_right_junction_char",
+354.             "top_left_junction_char",
+355.             "bottom_right_junction_char",
+356.             "bottom_left_junction_char",
+357.             "align",
+358.             "valign",
+359.             "max_width",
+360.             "min_width",
+361.             "none_format",
+362.             "escape_header",
+363.             "escape_data",
+364.             "break_on_hyphens",
+365.         ]
+366. 
+367.         self._none_format: dict[str, str | None] = ObservableDict()
+368.         self._none_format.callback = self._remove_custom_format_callback
+369. 
+370.         self._int_format: dict[str, str | None] = ObservableDict()
+371.         self._int_format.callback = self._remove_custom_format_callback
+372. 
+373.         self._float_format: dict[str, str | None] = ObservableDict()
+374.         self._float_format.callback = self._remove_custom_format_callback
+375. 
+376.         self._custom_format: dict[str, Callable[[str, Any], str]] = ObservableDict()
+377.         self._custom_format.callback = self._custom_format_callback
+378. 
+379.         self._align: dict[str, str | None] = ObservableDict()
+380.         self._align[BASE_ALIGN_VALUE] = "c"
+381.         self._align.callback = self._align_callback
+382. 
+383.         self._valign: dict[str, str | None] = ObservableDict()
+384.         self._valign.callback = self._valign_callback
+385. 
+386.         self._max_width: dict[str, int | None] = ObservableDict()
+387.         self._max_width.callback = self._max_width_callback
+388. 
+389.         self._min_width: dict[str, int | None] = ObservableDict()
+390.         self._min_width.callback = self._min_width_callback
+391. 
+392.         self._kwargs = {}
+393.         if field_names:
+394.             self.field_names = field_names
+395.         else:
+396.             self._widths: list[int] = []
+397. 
+398.         for option in self._options:
+399.             if option in kwargs:
+400.                 self._validate_option(option, kwargs[option])
+401.                 self._kwargs[option] = kwargs[option]
+402.             else:
+403.                 kwargs[option] = None
+404.                 self._kwargs[option] = None
+405. 
+406.         self._title = kwargs["title"] or None
+407.         self._start = kwargs["start"] or 0
+408.         self._end = kwargs["end"] or None
+409.         self._fields = kwargs["fields"] or None
+410. 
+411.         if kwargs["header"] in (True, False):
+412.             self._header = kwargs["header"]
+413.         else:
+414.             self._header = True
+415.         if kwargs["use_header_width"] in (True, False):
+416.             self._use_header_width = kwargs["use_header_width"]
+417.         else:
+418.             self._use_header_width = True
+419.         self._header_style = kwargs["header_style"] or None
+420.         if kwargs["border"] in (True, False):
+421.             self._border = kwargs["border"]
+422.         else:
+423.             self._border = True
+424.         if kwargs["preserve_internal_border"] in (True, False):
+425.             self._preserve_internal_border = kwargs["preserve_internal_border"]
+426.         else:
+427.             self._preserve_internal_border = False
+428.         self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
+429.         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
+430. 
+431.         self._sortby = kwargs["sortby"] or None
+432.         if kwargs["reversesort"] in (True, False):
+433.             self._reversesort = kwargs["reversesort"]
+434.         else:
+435.             self._reversesort = False
+436.         self._sort_key = kwargs["sort_key"] or (lambda x: x)
+437.         self._row_filter = kwargs["row_filter"] or (lambda x: True)
+438. 
+439.         if kwargs["escape_data"] in (True, False):
+440.             self._escape_data = kwargs["escape_data"]
+441.         else:
+442.             self._escape_data = True
+443.         if kwargs["escape_header"] in (True, False):
+444.             self._escape_header = kwargs["escape_header"]
+445.         else:
+446.             self._escape_header = True
+447. 
+448.         self._column_specific_args()
+449. 
+450.         self._min_table_width = kwargs["min_table_width"] or None
+451.         self._max_table_width = kwargs["max_table_width"] or None
+452.         if kwargs["padding_width"] is None:
+453.             self._padding_width = 1
+454.         else:
+455.             self._padding_width = kwargs["padding_width"]
+456.         self._left_padding_width = kwargs["left_padding_width"] or None
+457.         self._right_padding_width = kwargs["right_padding_width"] or None
+458. 
+459.         self._vertical_char = kwargs["vertical_char"] or "|"
+460.         self._horizontal_char = kwargs["horizontal_char"] or "-"
+461.         self._horizontal_align_char = kwargs["horizontal_align_char"]
+462.         self._header_horizontal_char = kwargs["header_horizontal_char"]
+463.         self._junction_char = kwargs["junction_char"] or "+"
+464.         self._top_junction_char = kwargs["top_junction_char"]
+465.         self._bottom_junction_char = kwargs["bottom_junction_char"]
+466.         self._right_junction_char = kwargs["right_junction_char"]
+467.         self._left_junction_char = kwargs["left_junction_char"]
+468.         self._top_right_junction_char = kwargs["top_right_junction_char"]
+469.         self._top_left_junction_char = kwargs["top_left_junction_char"]
+470.         self._bottom_right_junction_char = kwargs["bottom_right_junction_char"]
+471.         self._bottom_left_junction_char = kwargs["bottom_left_junction_char"]
+472. 
+473.         if kwargs["print_empty"] in (True, False):
+474.             self._print_empty = kwargs["print_empty"]
+475.         else:
+476.             self._print_empty = True
+477.         if kwargs["oldsortslice"] in (True, False):
+478.             self._oldsortslice = kwargs["oldsortslice"]
+479.         else:
+480.             self._oldsortslice = False
+481.         self._format = kwargs["format"] or False
+482.         self._xhtml = kwargs["xhtml"] or False
+483.         self._attributes = kwargs["attributes"] or {}
+484.         if kwargs["break_on_hyphens"] in (True, False):
+485.             self._break_on_hyphens = kwargs["break_on_hyphens"]
+486.         else:
+487.             self._break_on_hyphens = True
+488. 
+489.     def _column_specific_args(self) -> None:
+490.         # Column specific arguments, use property.setters
+491.         for attr in (
+492.             "align",
+493.             "valign",
+494.             "max_width",
+495.             "min_width",
+496.             "int_format",
+497.             "float_format",
+498.             "custom_format",
+499.             "none_format",
+500.         ):
+501.             setattr(
+502.                 self, attr, (self._kwargs[attr] or {}) if attr in self._kwargs else {}
+503.             )
+504. 
+505.     def _justify(self, text: str, width: int, align: AlignType) -> str:
+506.         import wcwidth
+507. 
+508.         if align == "l":
+509.             return wcwidth.ljust(text, width)
+510.         elif align == "r":
+511.             return wcwidth.rjust(text, width)
+512.         else:
+513.             return wcwidth.center(text, width)
+514. 
+515.     def __getattr__(self, name):
+516.         if name == "rowcount":
+517.             return len(self._rows)
+518.         elif name == "colcount":
+519.             return len(self._field_names)
+520.         else:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 23s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _validate_option|horizontal_align_char.*kwargs|kwargs\\[\"horizontal_align_char\"\\]",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 3,
+  "head_limit": 180
+}
+```
+
+</details>
+
+<details>
+<summary>15 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-458-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-459-        self._vertical_char = kwargs["vertical_char"] or "|"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-460-        self._horizontal_char = kwargs["horizontal_char"] or "-"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:461:        self._horizontal_align_char = kwargs["horizontal_align_char"]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-462-        self._header_horizontal_char = kwargs["header_horizontal_char"]
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-463-        self._junction_char = kwargs["junction_char"] or "+"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-464-        self._top_junction_char = kwargs["top_junction_char"]
+--
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-561-    # Secondly, in the _get_options method, where keyword arguments are mixed with
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-562-    # persistent settings
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-563-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:564:    def _validate_option(self, option, val) -> None:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-565-        if option == "field_names":
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-566-            self._validate_field_names(val)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-567-        elif option == "none_format":
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py (lines 560-685)
+
+<details>
+<summary>126 lines</summary>
+
+```
+560.     # Firstly, in the property setters defined in the ATTRIBUTE MANAGEMENT section.
+561.     # Secondly, in the _get_options method, where keyword arguments are mixed with
+562.     # persistent settings
+563. 
+564.     def _validate_option(self, option, val) -> None:
+565.         if option == "field_names":
+566.             self._validate_field_names(val)
+567.         elif option == "none_format":
+568.             self._validate_none_format(val)
+569.         elif option in (
+570.             "start",
+571.             "end",
+572.             "max_width",
+573.             "min_width",
+574.             "min_table_width",
+575.             "max_table_width",
+576.             "padding_width",
+577.             "left_padding_width",
+578.             "right_padding_width",
+579.         ):
+580.             self._validate_nonnegative_int(option, val)
+581.         elif option == "sortby":
+582.             self._validate_field_name(option, val)
+583.         elif option in ("sort_key", "row_filter"):
+584.             self._validate_function(option, val)
+585.         elif option == "hrules":
+586.             self._validate_hrules(option, val)
+587.         elif option == "vrules":
+588.             self._validate_vrules(option, val)
+589.         elif option == "fields":
+590.             self._validate_all_field_names(option, val)
+591.         elif option in (
+592.             "header",
+593.             "use_header_width",
+594.             "border",
+595.             "preserve_internal_border",
+596.             "reversesort",
+597.             "xhtml",
+598.             "format",
+599.             "print_empty",
+600.             "oldsortslice",
+601.             "escape_header",
+602.             "escape_data",
+603.             "break_on_hyphens",
+604.         ):
+605.             self._validate_true_or_false(option, val)
+606.         elif option == "header_style":
+607.             self._validate_header_style(val)
+608.         elif option == "int_format":
+609.             self._validate_int_format(option, val)
+610.         elif option == "float_format":
+611.             self._validate_float_format(option, val)
+612.         elif option == "custom_format":
+613.             for k, formatter in val.items():
+614.                 self._validate_function(f"{option}.{k}", formatter)
+615.         elif option in (
+616.             "vertical_char",
+617.             "horizontal_char",
+618.             "horizontal_align_char",
+619.             "header_horizontal_char",
+620.             "junction_char",
+621.             "top_junction_char",
+622.             "bottom_junction_char",
+623.             "right_junction_char",
+624.             "left_junction_char",
+625.             "top_right_junction_char",
+626.             "top_left_junction_char",
+627.             "bottom_right_junction_char",
+628.             "bottom_left_junction_char",
+629.         ):
+630.             self._validate_single_char(option, val)
+631.         elif option == "attributes":
+632.             self._validate_attributes(option, val)
+633. 
+634.     def _validate_field_names(self, val):
+635.         # Check for appropriate length
+636.         if self._field_names:
+637.             try:
+638.                 assert len(val) == len(self._field_names)
+639.             except AssertionError:
+640.                 msg = (
+641.                     "Field name list has incorrect number of values, "
+642.                     f"(actual) {len(val)}!={len(self._field_names)} (expected)"
+643.                 )
+644.                 raise ValueError(msg)
+645.         if self._rows:
+646.             try:
+647.                 assert len(val) == len(self._rows[0])
+648.             except AssertionError:
+649.                 msg = (
+650.                     "Field name list has incorrect number of values, "
+651.                     f"(actual) {len(val)}!={len(self._rows[0])} (expected)"
+652.                 )
+653.                 raise ValueError(msg)
+654.         # Check for uniqueness
+655.         try:
+656.             assert len(val) == len(set(val))
+657.         except AssertionError:
+658.             msg = "Field names must be unique"
+659.             raise ValueError(msg)
+660. 
+661.     def _validate_none_format(self, val):
+662.         try:
+663.             if val is not None:
+664.                 assert isinstance(val, str)
+665.         except AssertionError:
+666.             msg = "Replacement for None value must be a string if being supplied."
+667.             raise TypeError(msg)
+668. 
+669.     def _validate_header_style(self, val):
+670.         try:
+671.             assert val in ("cap", "title", "upper", "lower", None)
+672.         except AssertionError:
+673.             msg = "Invalid header style, use cap, title, upper, lower or None"
+674.             raise ValueError(msg)
+675. 
+676.     def _validate_align(self, val):
+677.         try:
+678.             assert val in ["l", "c", "r"]
+679.         except AssertionError:
+680.             msg = f"Alignment {val} is invalid, use l, c or r"
+681.             raise ValueError(msg)
+682. 
+683.     def _validate_valign(self, val):
+684.         try:
+685.             assert val in ["t", "m", "b"]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 31s</sub>
+
+### ✅ `bash`
+
+**Compare style outputs before fix**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker exec bugbash-55742eaa bash -lc 'cd /repo && python3 - <<"PY"
+from prettytable import PrettyTable, TableStyle
+for style in [None, TableStyle.RST, TableStyle.SINGLE_BORDER, TableStyle.DOUBLE_BORDER, TableStyle.MARKDOWN]:
+    x = PrettyTable()
+    if style is not None:
+        x.set_style(style)
+    x.field_names = ["A","B"]
+    x.add_row([1,2])
+    print(style, repr(x.get_string().splitlines()[0]))
+PY'
+
+<details>
+<summary>6 lines</summary>
+
+```
+None '+ + + + +'
+TableStyle.RST '+ + + + +'
+TableStyle.SINGLE_BORDER '┌ ┼ ┬ ┼ ┐'
+TableStyle.DOUBLE_BORDER '╔ ╬ ╦ ╬ ╗'
+TableStyle.MARKDOWN '|  A  |  B  |'
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 45s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def _validate_single_char",
+  "path": "/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py",
+  "output_mode": "content",
+  "-n": true,
+  "-C": 6,
+  "head_limit": 80
+}
+```
+
+</details>
+
+<details>
+<summary>13 lines</summary>
+
+```
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-762-            for x in val:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-763-                self._validate_field_name(name, x)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-764-        except AssertionError:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-765-            msg = "Fields must be a sequence of field names"
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-766-            raise ValueError(msg)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-767-
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py:768:    def _validate_single_char(self, name, val):
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-769-        try:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-770-            assert _str_block_width(val) == 1
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-771-        except AssertionError:
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-772-            msg = f"Invalid value for {name}. Must be a string of length 1."
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-773-            raise ValueError(msg)
+/tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py-774-
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 46s</sub>
+
+### ✅ `bash`
+
+**Check None handling for horizontal_align_char**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker exec bugbash-55742eaa bash -lc 'cd /repo && python3 - <<"PY"
+from prettytable import PrettyTable
+try:
+    PrettyTable(horizontal_align_char=None)
+    print("allowed")
+except Exception as e:
+    print(type(e).__name__, e)
+PY'
+
+```
+AttributeError 'NoneType' object has no attribute 'isascii'
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 3m 8s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py\n@@\n-    horizontal_align_char: str\n+    horizontal_align_char: str | None\n@@\n     def _validate_single_char(self, name, val):\n+        if val is None:\n+            return\n         try:\n             assert _str_block_width(val) == 1\n         except AssertionError:\n             msg = f\"Invalid value for {name}. Must be a string of length 1.\"\n             raise ValueError(msg)\n@@\n-    def horizontal_align_char(self) -> str:\n+    def horizontal_align_char(self) -> str | None:\n         \"\"\"The character used to indicate column alignment in horizontal lines\n \n         Arguments:\n \n-        horizontal_align_char - single character string used to indicate alignment\"\"\"\n-        return self._horizontal_align_char or self.junction_char\n+        horizontal_align_char -\n+            single character string used to indicate alignment, or None\"\"\"\n+        return self._horizontal_align_char\n \n     @horizontal_align_char.setter\n-    def horizontal_align_char(self, val: str) -> None:\n-        val = str(val)\n-        self._validate_option(\"horizontal_align_char\", val)\n+    def horizontal_align_char(self, val: str | None) -> None:\n+        if val is not None:\n+            val = str(val)\n+            self._validate_option(\"horizontal_align_char\", val)\n         self._horizontal_align_char = val\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo/src/prettytable/prettytable.py
+```
+
+
+---
+
+<sub>⏱️ 4m 12s</sub>
+
+### 💬 Copilot
+
+The patch is in; I’m running the containerized verification pass now.
+
+---
+
+<sub>⏱️ 4m 12s</sub>
+
+### ✅ `sql`
+
+**Start validation todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Start validation todo",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'patch-border-bug'; UPDATE todos SET status = 'in_progress' WHERE id = 'validate-fix';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 4m 26s</sub>
+
+### ✅ `bash`
+
+**Install editable package and run required tests in container**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker exec bugbash-55742eaa bash -lc 'cd /repo && pip install -e . >/dev/null && python3 - <<"PY"
+from prettytable import PrettyTable, TableStyle
+x = PrettyTable()
+x.field_names = ["Name","Age","City"]
+x.add_row(["Alice",30,"NYC"])
+print(x)
+for style in (TableStyle.RST, TableStyle.SINGLE_BORDER, TableStyle.DOUBLE_BORDER):
+    y = PrettyTable()
+    y.set_style(style)
+    y.field_names = ["A","B"]
+    y.add_row([1,2])
+    print(y.get_string().splitlines()[0])
+PY
+python3 -m pytest tests/test_colortable.py::TestColorTable::test_themeless tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] tests/test_prettytable.py::TestAlignment::test_aligned_one_column tests/test_prettytable.py::TestBasic::test_getitem tests/test_prettytable.py::TestBasic::test_header_style_cap tests/test_prettytable.py::TestBasic::test_header_style_lower tests/test_prettytable.py::TestBasic::test_header_style_title tests/test_prettytable.py::TestBasic::test_header_style_upper tests/test_prettytable.py::TestBasic::test_header_style_upper_setter tests/test_prettytable.py::TestBasic::test_multiline_title tests/test_prettytable.py::TestBasic::test_reversesort tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows0-HRuleStyle.ALL-\n+---------+-------------+\n| Field 1 |   Field 2   |\n+---------+-------------+\n| value 1 |    value2   |\n|         | second line |\n+---------+-------------+\n| value 3 |    value4   |\n+---------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows1-HRuleStyle.ALL-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n+------------+-------------+\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows2-HRuleStyle.FRAME-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_default tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_on_init tests/test_prettytable.py::TestColumnFormattingfromDict::test_max_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_min_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_align_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_custom_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_valign_format tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type_using_on_function tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format_dict tests/test_prettytable.py::TestCustomFormatter::test_use_custom_formatter_for_int tests/test_prettytable.py::TestDelete::test_delete_column tests/test_prettytable.py::TestDelete::test_delete_row tests/test_prettytable.py::TestFields::test_fields tests/test_prettytable.py::TestFields::test_fields_at_class_declaration tests/test_prettytable.py::TestFloatFormat::test_empty tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none_with_default_field_names tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none_dict tests/test_prettytable.py::TestNoneOption::test_replace_none_all tests/test_prettytable.py::TestNoneOption::test_replace_none_by_col tests/test_prettytable.py::TestNoneOption::test_replace_none_maintain_width_on_recompute tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width_multi_column tests/test_prettytable.py::TestOptionAttribute::test_internal_border_preserved tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column2 tests/test_prettytable.py::TestRowFilter::test_row_filter tests/test_prettytable.py::TestRowFilter::test_row_filter_at_class_declaration tests/test_prettytable.py::TestUnpaddedTable::test_bordered tests/test_prettytable.py::TestWidth::test_color tests/test_prettytable.py::TestWidth::test_max_table_width tests/test_prettytable.py::TestWidth::test_max_table_width_wide tests/test_prettytable.py::TestWidth::test_max_table_width_wide2 tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_frame tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_none tests/test_prettytable.py::TestWidth::test_reset tests/test_prettytable.py::TestWidth::test_table_float_formatting_on_init_wo_columns tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[False] tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[True] tests/test_prettytable.py::TestWidth::test_table_min_max_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_minwidth_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_wo_columns tests/test_prettytable.py::test_paginate tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_output_without_header tests/test_sections.py::TestRowEndSection::test_add_rows_divider tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method tests/test_sorting.py::TestSorting::test_sort_key tests/test_sorting.py::TestSorting::test_sort_key_at_class_declaration tests/test_sorting.py::TestSorting::test_sortby_at_class_declaration tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[city_data-\n+-----------+------+------------+-----------------+\n| City name | Area | Population | Annual Rainfall |\n+-----------+------+------------+-----------------+\n|  Adelaide | 1295 |  1158259   |      600.5      |\n|  Brisbane | 5905 |  1857594   |      1146.4     |\n|   Darwin  | 112  |   120900   |      1714.7     |\n|   Hobart  | 1357 |   205556   |      619.5      |\n|   Sydney  | 2058 |  4336374   |      1214.8     |\n| Melbourne | 1566 |  3806092   |      646.9      |\n|   Perth   | 5386 |  1554769   |      869.4      |\n+-----------+------+------------+-----------------+\n-English Table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[emoji_pretty_table-\n+-----------------+-----------------+\n|   Thunderbolt   |    Lightning    |\n+-----------------+-----------------+\n|  \x1b[38;5;226m _`/""\x1b[38;5;250m.-.    \x1b[0m  |  \x1b[38;5;240;1m     .-.     \x1b[0m  |\n|  \x1b[38;5;226m  ,\\_\x1b[38;5;250m(   ).  \x1b[0m  |  \x1b[38;5;240;1m    (   ).   \x1b[0m  |\n|  \x1b[38;5;226m   /\x1b[38;5;250m(___(__) \x1b[0m  |  \x1b[38;5;240;1m   (___(__)  \x1b[0m  |\n| \x1b[38;5;228;5m    ⚡\x1b[38;5;111;25mʼ ʼ\x1b[38;5;228;5m⚡\x1b[38;5;111;25mʼ ʼ \x1b[0m | \x1b[38;5;21;1m  ‚ʼ\x1b[38;5;228;5m⚡\x1b[38;5;21;25mʼ‚\x1b[38;5;228;5m⚡\x1b[38;5;21;25m‚ʼ   \x1b[0m |\n|  \x1b[38;5;111m    ʼ ʼ ʼ ʼ  \x1b[0m  |  \x1b[38;5;21;1m  ‚ʼ‚ʼ\x1b[38;5;228;5m⚡\x1b[38;5;21;25mʼ‚ʼ   \x1b[0m |\n+-----------------+-----------------+\n            -Emoji table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[japanese_pretty_table-\n+--------+------------+----------+\n| Kanji  |  Hiragana  | English  |\n+--------+------------+----------+\n|  神戸  |   こうべ   |   Kobe   |\n|  京都  |  きょうと  |  Kyoto   |\n|  長崎  |  ながさき  | Nagasaki |\n| 名古屋 |   なごや   |  Nagoya  |\n|  大阪  |  おおさか  |  Osaka   |\n|  札幌  |  さっぽろ  | Sapporo  |\n|  東京  | とうきょう |  Tokyo   |\n|  横浜  |  よこはま  | Yokohama |\n+--------+------------+----------+\n\n-Japanese table] tests/test_style.py::TestPositionalJunctions::test_default tests/test_style.py::TestPositionalJunctions::test_hrule_all tests/test_style.py::TestPositionalJunctions::test_no_header tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title tests/test_style.py::TestPositionalJunctions::test_vrules_none tests/test_style.py::TestPositionalJunctions::test_with_title tests/test_style.py::TestPositionalJunctions::test_with_title_no_header tests/test_style.py::TestStyle::test_style[DEFAULT] tests/test_style.py::TestStyle::test_style[MSWORD_FRIENDLY] tests/test_style.py::TestStyle::test_style[ORGMODE] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n╔═════════════════════════════════╗\n║          Table Caption          ║\n╠═══╦═════════╦═════════╦═════════╣\n║   ║ Field 1 ║ Field 2 ║ Field 3 ║\n╠═══╬═════════╬═════════╬═════════╣\n║ 1 ║ value 1 ║  value2 ║  value3 ║\n║ 4 ║ value 4 ║  value5 ║  value6 ║\n║ 7 ║ value 7 ║  value8 ║  value9 ║\n╚═══╩═════════╩═════════╩═════════╝\n] tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n┌─────────────────────────────────┐\n│          Table Caption          │\n├───┬─────────┬─────────┬─────────┤\n│   │ Field 1 │ Field 2 │ Field 3 │\n├───┼─────────┼─────────┼─────────┤\n│ 1 │ value 1 │  value2 │  value3 │\n│ 4 │ value 4 │  value5 │  value6 │\n│ 7 │ value 7 │  value8 │  value9 │\n└───┴─────────┴─────────┴─────────┘\n] tests/test_style.py::TestStyle::test_style_reset[DEFAULT] tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] tests/test_style.py::TestStyle::test_style_reset[ORGMODE] tests/test_style.py::TestStyle::test_style_reset[RANDOM] tests/test_style.py::TestStyle::test_style_reset[RST] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] tests/test_style.py::test_colored_table tests/test_style.py::test_link_and_color tests/test_style.py::test_table_alignment_with_emoji[c-table_align_center.txt] tests/test_style.py::test_table_alignment_with_emoji[l-table_align_left.txt] tests/test_style.py::test_table_alignment_with_emoji[r-table_align_right.txt] tests/test_style.py::test_table_unicode_width[fields0-rows0-table_complex_emoji.txt] tests/test_style.py::test_table_unicode_width[fields1-rows1-table_combining_chars.txt] tests/test_style.py::test_table_unicode_width[fields2-rows2-table_cjk.txt] tests/test_style.py::test_table_unicode_width[fields3-rows3-table_ansi_colors.txt] -xvs'
+
+<details>
+<summary>13 lines</summary>
+
+```
+Output too large to read at once (25.0 KB). Saved to: /tmp/copilot-tool-output-1776670149312-9lrlca.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++-------+-----+------+
+|  Name | Age | City |
++-------+-----+------+
+| Alice |  30 | NYC  |
++-------+-----+------+
++---+---+
+┌───┬───┐
+╔
+<exited with exit code 2>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 4m 37s</sub>
+
+### 💬 Copilot
+
+The border rendering is fixed; the remaining check is just the long pytest invocation format, and I’m cleaning that up now.
+
+---
+
+<sub>⏱️ 4m 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776670149312-9lrlca.txt.**
+
+/tmp/copilot-tool-output-1776670149312-9lrlca.txt (lines 1-220)
+
+<details>
+<summary>13 lines</summary>
+
+```
+1. WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2. +-------+-----+------+
+3. |  Name | Age | City |
+4. +-------+-----+------+
+5. | Alice |  30 | NYC  |
+6. +-------+-----+------+
+7. +---+---+
+8. ┌───┬───┐
+9. ╔═══╦═══╗
+10. bash: -c: line 14: syntax error near unexpected token `|'
+11. bash: -c: line 14: `python3 -m pytest tests/test_colortable.py::TestColorTable::test_themeless tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] tests/test_prettytable.py::TestAlignment::test_aligned_one_column tests/test_prettytable.py::TestBasic::test_getitem tests/test_prettytable.py::TestBasic::test_header_style_cap tests/test_prettytable.py::TestBasic::test_header_style_lower tests/test_prettytable.py::TestBasic::test_header_style_title tests/test_prettytable.py::TestBasic::test_header_style_upper tests/test_prettytable.py::TestBasic::test_header_style_upper_setter tests/test_prettytable.py::TestBasic::test_multiline_title tests/test_prettytable.py::TestBasic::test_reversesort tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows0-HRuleStyle.ALL-\n+---------+-------------+\n| Field 1 |   Field 2   |\n+---------+-------------+\n| value 1 |    value2   |\n|         | second line |\n+---------+-------------+\n| value 3 |    value4   |\n+---------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows1-HRuleStyle.ALL-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n+------------+-------------+\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakLine::test_break_line_ascii[rows2-HRuleStyle.FRAME-\n+------------+-------------+\n|  Field 1   |   Field 2   |\n+------------+-------------+\n|  value 1   |    value2   |\n|            | second line |\n|  value 3   |    value4   |\n|            |             |\n| other line |             |\n|            |    value5   |\n+------------+-------------+\n] tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_default tests/test_prettytable.py::TestBreakOnHyphens::test_break_on_hyphens_on_init tests/test_prettytable.py::TestColumnFormattingfromDict::test_max_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_min_width tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_align_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_custom_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_float_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_int_format_overwrite_dict tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_valign_format tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type tests/test_prettytable.py::TestCustomFormatter::test_custom_format_multi_type_using_on_function tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format tests/test_prettytable.py::TestCustomFormatter::test_overwrite_default_format_dict tests/test_prettytable.py::TestCustomFormatter::test_use_custom_formatter_for_int tests/test_prettytable.py::TestDelete::test_delete_column tests/test_prettytable.py::TestDelete::test_delete_row tests/test_prettytable.py::TestFields::test_fields tests/test_prettytable.py::TestFields::test_fields_at_class_declaration tests/test_prettytable.py::TestFloatFormat::test_empty tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none_with_default_field_names tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none tests/test_prettytable.py::TestNoneOption::test_replace_custom_format_with_none_dict tests/test_prettytable.py::TestNoneOption::test_replace_none_all tests/test_prettytable.py::TestNoneOption::test_replace_none_by_col tests/test_prettytable.py::TestNoneOption::test_replace_none_maintain_width_on_recompute tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width tests/test_prettytable.py::TestNoneOption::test_replace_none_recompute_width_multi_column tests/test_prettytable.py::TestOptionAttribute::test_internal_border_preserved tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column tests/test_prettytable.py::TestOptionAttribute::test_set_for_one_column2 tests/test_prettytable.py::TestRowFilter::test_row_filter tests/test_prettytable.py::TestRowFilter::test_row_filter_at_class_declaration tests/test_prettytable.py::TestUnpaddedTable::test_bordered tests/test_prettytable.py::TestWidth::test_color tests/test_prettytable.py::TestWidth::test_max_table_width tests/test_prettytable.py::TestWidth::test_max_table_width_wide tests/test_prettytable.py::TestWidth::test_max_table_width_wide2 tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_frame tests/test_prettytable.py::TestWidth::test_max_table_width_wide_vrules_none tests/test_prettytable.py::TestWidth::test_reset tests/test_prettytable.py::TestWidth::test_table_float_formatting_on_init_wo_columns tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[False] tests/test_prettytable.py::TestWidth::test_table_max_width_wo_header_width[True] tests/test_prettytable.py::TestWidth::test_table_min_max_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_minwidth_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_with_columns tests/test_prettytable.py::TestWidth::test_table_width_on_init_wo_columns tests/test_prettytable.py::test_paginate tests/test_rst.py::test_rst_output_with_fields tests/test_rst.py::test_rst_output_with_multiline_title tests/test_rst.py::test_rst_output_without_header tests/test_sections.py::TestRowEndSection::test_add_rows_divider tests/test_sections.py::TestRowEndSection::test_row_end_section_via_argument tests/test_sections.py::TestRowEndSection::test_row_end_section_via_method tests/test_sorting.py::TestSorting::test_sort_key tests/test_sorting.py::TestSorting::test_sort_key_at_class_declaration tests/test_sorting.py::TestSorting::test_sortby_at_class_declaration tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[city_data-\n+-----------+------+------------+-----------------+\n| City name | Area | Population | Annual Rainfall |\n+-----------+------+------------+-----------------+\n|  Adelaide | 1295 |  1158259   |      600.5      |\n|  Brisbane | 5905 |  1857594   |      1146.4     |\n|   Darwin  | 112  |   120900   |      1714.7     |\n|   Hobart  | 1357 |   205556   |      619.5      |\n|   Sydney  | 2058 |  4336374   |      1214.8     |\n| Melbourne | 1566 |  3806092   |      646.9      |\n|   Perth   | 5386 |  1554769   |      869.4      |\n+-----------+------+------------+-----------------+\n-English Table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[emoji_pretty_table-\n+-----------------+-----------------+\n|   Thunderbolt   |    Lightning    |\n+-----------------+-----------------+\n|  \x1b[38;5;226m _`/""\x1b[38;5;250m.-.    \x1b[0m  |  \x1b[38;5;240;1m     .-.     \x1b[0m  |\n|  \x1b[38;5;226m  ,\\_\x1b[38;5;250m(   ).  \x1b[0m  |  \x1b[38;5;240;1m    (   ).   \x1b[0m  |\n|  \x1b[38;5;226m   /\x1b[38;5;250m(___(__) \x1b[0m  |  \x1b[38;5;240;1m   (___(__)  \x1b[0m  |\n| \x1b[38;5;228;5m    ⚡\x1b[38;5;111;25mʼ ʼ\x1b[38;5;228;5m⚡\x1b[38;5;111;25mʼ ʼ \x1b[0m | \x1b[38;5;21;1m  ‚ʼ\x1b[38;5;228;5m⚡\x1b[38;5;21;25mʼ‚\x1b[38;5;228;5m⚡\x1b[38;5;21;25m‚ʼ   \x1b[0m |\n|  \x1b[38;5;111m    ʼ ʼ ʼ ʼ  \x1b[0m  |  \x1b[38;5;21;1m  ‚ʼ‚ʼ\x1b[38;5;228;5m⚡\x1b[38;5;21;25mʼ‚ʼ   \x1b[0m |\n+-----------------+-----------------+\n            -Emoji table] tests/test_style.py::TestMultiPattern::test_multi_pattern_outputs[japanese_pretty_table-\n+--------+------------+----------+\n| Kanji  |  Hiragana  | English  |\n+--------+------------+----------+\n|  神戸  |   こうべ   |   Kobe   |\n|  京都  |  きょうと  |  Kyoto   |\n|  長崎  |  ながさき  | Nagasaki |\n| 名古屋 |   なごや   |  Nagoya  |\n|  大阪  |  おおさか  |  Osaka   |\n|  札幌  |  さっぽろ  | Sapporo  |\n|  東京  | とうきょう |  Tokyo   |\n|  横浜  |  よこはま  | Yokohama |\n+--------+------------+----------+\n\n-Japanese table] tests/test_style.py::TestPositionalJunctions::test_default tests/test_style.py::TestPositionalJunctions::test_hrule_all tests/test_style.py::TestPositionalJunctions::test_no_header tests/test_style.py::TestPositionalJunctions::test_vrules_frame_with_title tests/test_style.py::TestPositionalJunctions::test_vrules_none tests/test_style.py::TestPositionalJunctions::test_with_title tests/test_style.py::TestPositionalJunctions::test_with_title_no_header tests/test_style.py::TestStyle::test_style[DEFAULT] tests/test_style.py::TestStyle::test_style[MSWORD_FRIENDLY] tests/test_style.py::TestStyle::test_style[ORGMODE] tests/test_style.py::TestStyle::test_style[RANDOM] tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style[TableStyle.DOUBLE_BORDER-\n╔═════════════════════════════════╗\n║          Table Caption          ║\n╠═══╦═════════╦═════════╦═════════╣\n║   ║ Field 1 ║ Field 2 ║ Field 3 ║\n╠═══╬═════════╬═════════╬═════════╣\n║ 1 ║ value 1 ║  value2 ║  value3 ║\n║ 4 ║ value 4 ║  value5 ║  value6 ║\n║ 7 ║ value 7 ║  value8 ║  value9 ║\n╚═══╩═════════╩═════════╩═════════╝\n] tests/test_style.py::TestStyle::test_style[TableStyle.SINGLE_BORDER-\n┌─────────────────────────────────┐\n│          Table Caption          │\n├───┬─────────┬─────────┬─────────┤\n│   │ Field 1 │ Field 2 │ Field 3 │\n├───┼─────────┼─────────┼─────────┤\n│ 1 │ value 1 │  value2 │  value3 │\n│ 4 │ value 4 │  value5 │  value6 │\n│ 7 │ value 7 │  value8 │  value9 │\n└───┴─────────┴─────────┴─────────┘\n] tests/test_style.py::TestStyle::test_style_reset[DEFAULT] tests/test_style.py::TestStyle::test_style_reset[DOUBLE_BORDER] tests/test_style.py::TestStyle::test_style_reset[ORGMODE] tests/test_style.py::TestStyle::test_style_reset[RANDOM] tests/test_style.py::TestStyle::test_style_reset[RST] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] tests/test_style.py::test_colored_table tests/test_style.py::test_link_and_color tests/test_style.py::test_table_alignment_with_emoji[c-table_align_center.txt] tests/test_style.py::test_table_alignment_with_emoji[l-table_align_left.txt] tests/test_style.py::test_table_alignment_with_emoji[r-table_align_right.txt] tests/test_style.py::test_table_unicode_width[fields0-rows0-table_complex_emoji.txt] tests/test_style.py::test_table_unicode_width[fields1-rows1-table_combining_chars.txt] tests/test_style.py::test_table_unicode_width[fields2-rows2-table_cjk.txt] tests/test_style.py::test_table_unicode_width[fields3-rows3-table_ansi_colors.txt] -xvs'
+12. ___BEGIN___COMMAND_DONE_MARKER___2
+13.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 4m 38s</sub>
+
+### ✅ `bash`
+
+**Run a focused style smoke test**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker exec bugbash-55742eaa bash -lc 'cd /repo && python3 -m pytest tests/test_style.py::TestStyle::test_style[DEFAULT] tests/test_style.py::TestStyle::test_style[RST] tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] -xvs'
+
+<details>
+<summary>12 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 3 items
+
+tests/test_style.py::TestStyle::test_style[DEFAULT] PASSED
+tests/test_style.py::TestStyle::test_style[RST] PASSED
+tests/test_style.py::TestStyle::test_style_reset[SINGLE_BORDER] PASSED
+
+============================== 3 passed in 0.06s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 4m 59s</sub>
+
+### 💬 Copilot
+
+The renderer fix is holding up in the style checks; I’m now running the broader prettytable suite in-container.
+
+---
+
+<sub>⏱️ 5m 0s</sub>
+
+### ✅ `bash`
+
+**Run full prettytable-related test suite in container**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && docker exec bugbash-55742eaa bash -lc 'cd /repo && python3 -m pytest tests/test_colortable.py tests/test_prettytable.py tests/test_rst.py tests/test_sections.py tests/test_sorting.py tests/test_style.py -xvs'
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (29.4 KB). Saved to: /tmp/copilot-tool-output-1776670183488-f80iv5.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: lazy-fixtures-1.4.0, cov-7.1.0
+collecting ... collected 296 items
+
+tests/test_colortable.py::TestColorTable::test_themeless PASSED
+tests/test_colortable.py::TestColorTable::test_theme_setter PASSED
+tests/test_colortable.py::TestFormatCode::test_basic PASSED
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 5m 12s</sub>
+
+### ✅ `sql`
+
+**Complete validation todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete validation todo",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'validate-fix'; SELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | investigate-border-bug | done |
+   | patch-border-bug | done |
+   | validate-fix | done |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 5m 13s</sub>
+
+### ✅ `bash`
+
+**Review final patch and status**
+
+$ cd /tmp/bugbash_feature-prettytable-cli_rst_format-api_contract-10f460e4_goldeneye__g83y6fy/repo && git --no-pager diff -- src/prettytable/prettytable.py && printf '\n---STATUS---\n' && git --no-pager status --short
+
+<details>
+<summary>47 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index f81c7dc..85bf35c 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -157,7 +157,7 @@ class OptionsType(TypedDict):
+     right_padding_width: int | None
+     vertical_char: str
+     horizontal_char: str
+-    horizontal_align_char: str
++    horizontal_align_char: str | None
+     header_horizontal_char: str | None
+     junction_char: str
+     header_style: HeaderStyleType
+@@ -766,6 +766,8 @@ class PrettyTable:
+             raise ValueError(msg)
+ 
+     def _validate_single_char(self, name, val):
++        if val is None:
++            return
+         try:
+             assert _str_block_width(val) == 1
+         except AssertionError:
+@@ -1422,18 +1424,20 @@ class PrettyTable:
+         self._horizontal_char = val
+ 
+     @property
+-    def horizontal_align_char(self) -> str:
++    def horizontal_align_char(self) -> str | None:
+         """The character used to indicate column alignment in horizontal lines
+ 
+         Arguments:
+ 
+-        horizontal_align_char - single character string used to indicate alignment"""
+-        return self._horizontal_align_char or self.junction_char
++        horizontal_align_char -
++            single character string used to indicate alignment, or None"""
++        return self._horizontal_align_char
+ 
+     @horizontal_align_char.setter
+-    def horizontal_align_char(self, val: str) -> None:
+-        val = str(val)
+-        self._validate_option("horizontal_align_char", val)
++    def horizontal_align_char(self, val: str | None) -> None:
++        if val is not None:
++            val = str(val)
++            self._validate_option("horizontal_align_char", val)
+         self._horizontal_align_char = val
+ 
+     @property
+
+---STATUS---
+ M src/prettytable/prettytable.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 5m 24s</sub>
+
+### 💬 Copilot
+
+**Fixed.** I corrected the border rendering regression in `prettytable.py` so the horizontal alignment marker is only used when explicitly configured (like Markdown), instead of falling back to the junction character.
+
+That removes the stray `+`, `┼`, and `╬` characters from rule lines, restoring normal borders for the default, RST, single-border, and double-border styles.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
